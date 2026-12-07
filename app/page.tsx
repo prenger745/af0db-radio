@@ -1652,8 +1652,10 @@ US HF Band Limits:
                 </div>
                 <div className="data-row"><span className="data-label">STATION QTH</span><span className="data-value">OTTAWA, KS</span></div>
                 <div className="data-row"><span className="data-label">MAIN RIG</span><span className="data-value">YAESU BASE-RIG FT-991</span></div>
-                <div className="data-row"><span className="data-label">ANTENNA Array</span><span className="data-value">ISOTRON 20M</span></div>
-                <div className="data-row" style={{ borderBottom: "none" }}><span className="data-label">ARCH SUITE</span><span className="data-value">XUBUNTU/HAM</span></div>
+                <div className="data-row"><span className="data-label">ANTENNA Array</span><span className="data-value">FAN DIPOLE — 40M + 20M LEGS</span></div>
+                <div className="data-row"><span className="data-label">ARCH SUITE</span><span className="data-value">XUBUNTU/HAM</span></div>
+                <div className="data-row"><span className="data-label">OPERATING SOFTWARE</span><span className="data-value"><a href="https://hamradiotools.io/" target="_blank" rel="noopener noreferrer" style={{ color: "#00ff66", textDecoration: "underline" }}>NEXUS</a></span></div>
+                <div className="data-row" style={{ borderBottom: "none" }}><span className="data-label">POTA / SPOT HUNTING</span><span className="data-value"><a href="https://potacat.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#00ff66", textDecoration: "underline" }}>POTACAT</a></span></div>
               </div>
             </div>
 
