@@ -912,7 +912,7 @@ export default function Page() {
     if (!showWorkspace) return;
     const t = setTimeout(() => {
       try {
-        globeRef.current?.pointOfView({ lat: 38.6, lng: -95.3, altitude: 2.2 }, 0);
+        globeRef.current?.pointOfView({ lat: 38.6, lng: -95.3, altitude: 1.5 }, 0);
       } catch {}
     }, 600);
     return () => clearTimeout(t);
