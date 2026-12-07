@@ -1482,7 +1482,7 @@ US HF Band Limits:
                     atmosphereColor="#00ff66"
                     atmosphereAltitude={0.12}
 
-                    labelsData={[...globeLabels, ...globePoints]}
+                    labelsData={[{ lat: 38.6, lng: -95.3, text: "AF0DB \u2014 OTTAWA, KS", color: "#ffaa00", type: "qth", gridKey: "EM28", country: "United States", operators: "AF0DB" }, ...globeLabels, ...globePoints]}
                     labelText={(d: any) => d.text || ""}
                     labelColor={(d: any) => d.type === "psk" ? "#a855f7" : (d.color || "#00ff66")}
                     labelSize={0.45}
@@ -1492,6 +1492,16 @@ US HF Band Limits:
                     labelsTransitionDuration={0}
                     
                     labelLabel={(d: any) => {
+                      if (d.type === "qth") {
+                        return `
+                          <div class="scene-tooltip">
+                            <div style="font-weight:700; color:#ffaa00; margin-bottom:0.25rem;">HOME STATION</div>
+                            <div>CALLSIGN: <b>AF0DB</b></div>
+                            <div>QTH: <b>OTTAWA, KS</b></div>
+                            <div>GRID SECTOR: <b>EM28</b></div>
+                          </div>
+                        `;
+                      }
                       if (d.type === "pota") {
                         return `
                           <div class="scene-tooltip">
