@@ -5,9 +5,13 @@ export const revalidate = 0;
 
 export async function GET() {
   try {
-    const APP_KEY = 'D4AF94B1F953F202D45267C0CE6DD0DE';
-    const API_KEY = 'a2e4381b-6c53-47c7-bbb7-4d62831a440a';
-    const MAC = '08:3A:8D:FA:47:A9';
+    const APP_KEY = process.env.ECOWITT_APP_KEY;
+    const API_KEY = process.env.ECOWITT_API_KEY;
+    const MAC = process.env.ECOWITT_MAC;
+
+    if (!APP_KEY || !API_KEY || !MAC) {
+      return NextResponse.json({ error: 'Ecowitt credentials are not configured on the server' }, { status: 500 });
+    }
 
     // Upgraded call_back=all to unlock solar_and_uvi, pressure, and gust data structures
     const url = `https://api.ecowitt.net/api/v3/device/real_time?application_key=${APP_KEY}&api_key=${API_KEY}&mac=${MAC}&call_back=all`;
