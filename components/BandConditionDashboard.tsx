@@ -58,7 +58,7 @@ export default function BandConditionDashboard({ sfi, kIndex, aIndex, solarWind,
     useEffect(() => {
         fetch('/api/forecast')
             .then(res => res.json())
-            .then(data => setForecast(data))
+            .then(data => { if (Array.isArray(data)) setForecast(data); })
             .catch(err => console.error("Forecast fetch failed", err));
     }, []);
 
