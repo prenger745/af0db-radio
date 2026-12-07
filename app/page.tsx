@@ -886,6 +886,26 @@ export default function Page() {
     }
   };
 
+  // Band Condition Index scores, derived from the same HamQSL ratings the
+  // Solar card's band rows show (Poor=3, Fair=6, Good=8), so the index can
+  // never disagree with the rows. HIGH averages 12m-10m + 17m-15m, MID
+  // averages 17m-15m + 30m-20m, LOW is 80m-40m. The old version guessed from
+  // SFI alone, which is why HIGH and MID could land on the same number.
+  const ratingToScore = (word: string) => {
+    const w = (word || "").toUpperCase();
+    if (w === "GOOD") return 8;
+    if (w === "FAIR") return 6;
+    if (w === "POOR") return 3;
+    return 5;
+  };
+  const bandIndexScore = (a: string, b?: string) => {
+    const vals = b === undefined ? [ratingToScore(a)] : [ratingToScore(a), ratingToScore(b)];
+    return Math.round(vals.reduce((s, v) => s + v, 0) / vals.length);
+  };
+  const highBandScore = bandIndexScore(getPropRating("12M"), getPropRating("15M"));
+  const midBandScore = bandIndexScore(getPropRating("17M"), getPropRating("20M"));
+  const lowBandScore = bandIndexScore(getPropRating("40M"));
+
   useEffect(() => {
     const stampSync = () => setLastSync(new Date().toISOString().substring(11, 19) + " UTC");
     parseLiveQrzData();
@@ -1379,7 +1399,7 @@ US HF Band Limits:
               <div className="data-row"><span className="data-label">15M Propagation</span><span className={`data-value ${getColorClass(getPropRating("15M"))}`}>[{getPropRating("15M")}]</span></div>
               <div className="data-row"><span className="data-label">12M Propagation</span><span className={`data-value ${getColorClass(getPropRating("12M"))}`}>[{getPropRating("12M")}]</span></div>
               <div className="data-row"><span className="data-label">10M Propagation</span><span className={`data-value ${getColorClass(getPropRating("10M"))}`}>[{getPropRating("10M")}]</span></div>
-              <BandConditionDashboard sfi={sfi} kIndex={kIndex} aIndex={parseFloat(aIndex) || 10} solarWind={solarWind} isNight={isNight} />
+              <BandConditionDashboard highScore={highBandScore} midScore={midBandScore} lowScore={lowBandScore} />
 
               <div style={{ color: "#00f2ff", fontSize: "0.7rem", fontWeight: "700", borderTop: "1px dashed rgba(0, 255, 102, 0.15)", paddingTop: "0.6rem", paddingBottom: "0.25rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>VHF Spectrum & Ionospheric Metrics</div>
               <div className="data-row"><span className="data-label">6M Propagation (Magic Band)</span><span className={`data-value ${getColorClass(getPropRating("6M"))}`}>[{getPropRating("6M")}]</span></div>
