@@ -1225,7 +1225,9 @@ export default function Page() {
         }
         @keyframes blink { 50% { opacity: 0; } }
         .hud-pulse { animation: pulse-glow 2s infinite ease-in-out; font-weight: 700; }
-        @keyframes pulse-glow { 0%, 100% { opacity: 0.3; color: #334a3b; } 50% { opacity: 1; color: #00ff66; text-shadow: 0 0 10px rgba(0, 255, 102, 0.6); } }
+        /* pulse-glow animates opacity only. It used to set color: #00ff66, which
+           overrode the status color class, so PATH_DEGRADED rendered green. */
+        @keyframes pulse-glow { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
         .ticker-scroller-box { height: 120px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(0, 255, 102, 0.2) transparent; }
       `}} />
 
