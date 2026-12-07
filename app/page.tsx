@@ -603,11 +603,11 @@ export default function Page() {
       });
 
       if (sortedLogs.length > 0) {
-        const newestNineteen = sortedLogs.slice(0, 19);
-        setLogs(newestNineteen);
+        const newestLogs = sortedLogs.slice(0, 23);
+        setLogs(newestLogs);
         setIsLiveStream(true);
 
-        const rawBand = newestNineteen[0].band ? newestNineteen[0].band : "20M";
+        const rawBand = newestLogs[0].band ? newestLogs[0].band : "20M";
         const displayBand = rawBand.toUpperCase().endsWith("M") 
           ? `${rawBand.substring(0, rawBand.length - 1)} Meters` 
           : `${rawBand} Meters`;
@@ -625,12 +625,12 @@ export default function Page() {
           confirmed: finalCalculatedConfirmed.toString(),
           dxcc: finalCalculatedDxcc.toString(),
           currentBand: displayBand,
-          currentMode: newestNineteen[0].mode || "FT8"
+          currentMode: newestLogs[0].mode || "FT8"
         });
 
         const generatedArcs: any[] = [];
         
-        newestNineteen.forEach((qso, idx) => {
+        newestLogs.forEach((qso, idx) => {
           let exactLat = qso.lat || 0;
           let exactLng = qso.lng || 0;
 
@@ -1584,7 +1584,7 @@ US HF Band Limits:
                         </td>
                       </tr>
                     ) : (
-                      logs.slice(0, 21).map((qso, index) => (
+                      logs.slice(0, 23).map((qso, index) => (
                         <tr key={index}>
                           <td style={{ fontWeight: "700", color: "#ffffff", fontSize: "0.9rem" }} className="panel-mono-data">
                             {qso.callsign}
