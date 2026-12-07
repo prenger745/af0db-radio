@@ -2,7 +2,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import { Radio, Laptop, Compass, History, Signal, Globe, Cpu, ChevronRight, Sun, Volume2, VolumeX } from "lucide-react";
-import BandConditionDashboard from "../components/BandConditionDashboard";
 
 // NEXT 14 WEBGL DYNAMIC LAYOUT ENGINE
 const GlobeEngine = dynamic(() => import("react-globe.gl").then((mod) => mod.default), {
@@ -49,7 +48,6 @@ interface PotaSpot {
   time: string;
   lat: number;
   lng: number;
-  hasCoords: boolean;
 }
 
 interface AppPskSpot {
@@ -173,7 +171,6 @@ export default function Page() {
   const [landmasses, setLandmasses] = useState<any[]>([]);
 
   const [potaSpots, setPotaSpots] = useState<PotaSpot[]>([]);
-  const [potaNearbyOnly, setPotaNearbyOnly] = useState<boolean>(false);
   const [pskSpots, setPSKSpots] = useState<AppPskSpot[]>([]);
   const [pskConnected, setPskConnected] = useState<boolean>(false);
   const [globeLabels, setGlobeLabels] = useState<any[]>([]);
@@ -749,8 +746,7 @@ export default function Page() {
             mode: spot.mode || "SSB",
             time: spot.spotTime ? spot.spotTime.substring(11, 16) : "—",
             lat: parseFloat(spot.latitude) || 39.8283,
-            lng: parseFloat(spot.longitude) || -98.5795,
-            hasCoords: !isNaN(parseFloat(spot.latitude)) && !isNaN(parseFloat(spot.longitude))
+            lng: parseFloat(spot.longitude) || -98.5795
           }));
           setPotaSpots(formattedPota);
         }
@@ -912,7 +908,7 @@ export default function Page() {
     if (!showWorkspace) return;
     const t = setTimeout(() => {
       try {
-        globeRef.current?.pointOfView({ lat: 38.6, lng: -95.3, altitude: 1.5 }, 0);
+        globeRef.current?.pointOfView({ lat: 38.6, lng: -95.3, altitude: 2.2 }, 0);
       } catch {}
     }, 600);
     return () => clearTimeout(t);
@@ -946,24 +942,6 @@ export default function Page() {
   }, [geoArcs, potaSpots]);
 
   const propArray = getCalculatedPropagationArray();
-
-  // POTA "nearby" filter: parks within 250 miles of Ottawa, KS (38.6, -95.3).
-  // Spots without real coordinates stay visible (fail open).
-  const QTH_LAT = 38.6;
-  const QTH_LNG = -95.3;
-  const POTA_NEARBY_MILES = 250;
-  const potaDistanceMiles = (lat: number, lng: number) => {
-    const r = 3958.8;
-    const dLat = (lat - QTH_LAT) * Math.PI / 180;
-    const dLng = (lng - QTH_LNG) * Math.PI / 180;
-    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(QTH_LAT * Math.PI / 180) * Math.cos(lat * Math.PI / 180) *
-      Math.sin(dLng / 2) * Math.sin(dLng / 2);
-    return 2 * r * Math.asin(Math.sqrt(a));
-  };
-  const visiblePotaSpots = potaNearbyOnly
-    ? potaSpots.filter((s) => !s.hasCoords || potaDistanceMiles(s.lat, s.lng) <= POTA_NEARBY_MILES)
-    : potaSpots;
 
   return (
     <div className="app-container">
@@ -1379,7 +1357,6 @@ US HF Band Limits:
               <div className="data-row"><span className="data-label">15M Propagation</span><span className={`data-value ${getColorClass(getPropRating("15M"))}`}>[{getPropRating("15M")}]</span></div>
               <div className="data-row"><span className="data-label">12M Propagation</span><span className={`data-value ${getColorClass(getPropRating("12M"))}`}>[{getPropRating("12M")}]</span></div>
               <div className="data-row"><span className="data-label">10M Propagation</span><span className={`data-value ${getColorClass(getPropRating("10M"))}`}>[{getPropRating("10M")}]</span></div>
-              <BandConditionDashboard sfi={sfi} kIndex={kIndex} aIndex={parseFloat(aIndex) || 10} solarWind={solarWind} isNight={isNight} />
 
               <div style={{ color: "#00f2ff", fontSize: "0.7rem", fontWeight: "700", borderTop: "1px dashed rgba(0, 255, 102, 0.15)", paddingTop: "0.6rem", paddingBottom: "0.25rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>VHF Spectrum & Ionospheric Metrics</div>
               <div className="data-row"><span className="data-label">6M Propagation (Magic Band)</span><span className={`data-value ${getColorClass(getPropRating("6M"))}`}>[{getPropRating("6M")}]</span></div>
@@ -1503,7 +1480,7 @@ US HF Band Limits:
                     atmosphereColor="#00ff66"
                     atmosphereAltitude={0.12}
 
-                    labelsData={[{ lat: 38.6, lng: -95.3, text: "AF0DB \u2014 OTTAWA, KS", color: "#ffaa00", type: "qth", gridKey: "EM28", country: "United States", operators: "AF0DB" }, ...globeLabels, ...globePoints]}
+                    labelsData={[...globeLabels, ...globePoints]}
                     labelText={(d: any) => d.text || ""}
                     labelColor={(d: any) => d.type === "psk" ? "#a855f7" : (d.color || "#00ff66")}
                     labelSize={0.45}
@@ -1513,16 +1490,6 @@ US HF Band Limits:
                     labelsTransitionDuration={0}
                     
                     labelLabel={(d: any) => {
-                      if (d.type === "qth") {
-                        return `
-                          <div class="scene-tooltip">
-                            <div style="font-weight:700; color:#ffaa00; margin-bottom:0.25rem;">HOME STATION</div>
-                            <div>CALLSIGN: <b>AF0DB</b></div>
-                            <div>QTH: <b>OTTAWA, KS</b></div>
-                            <div>GRID SECTOR: <b>EM28</b></div>
-                          </div>
-                        `;
-                      }
                       if (d.type === "pota") {
                         return `
                           <div class="scene-tooltip">
@@ -1640,17 +1607,12 @@ US HF Band Limits:
                 <button className="tactical-tooltip-trigger" data-blurb="A live spotting list tracking active radio operators transmitting from State and National Parks globally.">
                   <Signal style={{ width: "16px", height: "16px", color: "#00ff66" }} /> LIVE POTA SPOTS NET
                 </button>
-                <button onClick={() => setPotaNearbyOnly(!potaNearbyOnly)} title="Show only activations at parks within 250 miles of Ottawa, KS" style={{ fontFamily: "monospace", fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em", color: potaNearbyOnly ? "#020403" : "#00ff66", background: potaNearbyOnly ? "#00ff66" : "transparent", border: "1px solid rgba(0, 255, 102, 0.4)", borderRadius: "3px", padding: "0.25rem 0.5rem", cursor: "pointer" }}>
-                  {potaNearbyOnly ? "NEARBY: ON" : "NEARBY: OFF"}
-                </button>
               </div>
               <div className="ticker-scroller-box" style={{ flex: 1 }}>
                 {potaSpots.length === 0 ? (
                   <div style={{ fontSize: "0.75rem", color: "#4e6e58", padding: "1rem" }}>Fetching live park grid channels...</div>
-                ) : visiblePotaSpots.length === 0 ? (
-                  <div style={{ fontSize: "0.75rem", color: "#4e6e58", padding: "1rem" }}>No activations within 250 miles of Ottawa right now.</div>
                 ) : (
-                  visiblePotaSpots.map((spot, i) => (
+                  potaSpots.map((spot, i) => (
                     <div key={i} style={{ borderBottom: "1px dashed rgba(0,255,102,0.1)", padding: "0.4rem 0", fontSize: "0.75rem", display: "flex", justifyContent: "space-between" }}>
                       <div>
                         <span style={{ color: "#00ff66", fontWeight: 700 }}>{spot.activator}</span>
