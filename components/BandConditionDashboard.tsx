@@ -1,7 +1,10 @@
 'use client';
 
+// Color follows the label, not the number: GOOD (7+) is always green, FAIR
+// (5-6) always amber, POOR/BLACKOUT always red. The old >=8 green threshold
+// made 7/10 GOOD render amber while 8/10 GOOD rendered green.
 const getScoreColor = (score: number) => {
-    if (score >= 8) return 'txt-neon-green';
+    if (score >= 7) return 'txt-neon-green';
     if (score >= 5) return 'txt-solar-amber';
     return 'rst-r-box';
 };
