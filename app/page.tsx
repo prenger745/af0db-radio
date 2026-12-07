@@ -177,6 +177,8 @@ export default function Page() {
   const [globePoints, setGlobePoints] = useState<any[]>([]);
   
   const containerRef = useRef<HTMLDivElement>(null);
+  const globeRef = useRef<any>(null);
+  const [lastSync, setLastSync] = useState<string>("——:——:——");
   const [dimensions, setDimensions] = useState({ width: 600, height: 460 });
   const [isMobileScreen, setIsMobileScreen] = useState(false);
 
@@ -870,7 +872,7 @@ export default function Page() {
   const getPropRating = (band: string) => {
     const timeKey = isNight ? "night" : "day";
     switch (band) {
-      case "80M": case "40M": return bandConds[`80m-40m-${timeKey}`] || "FAIR";
+      case "160M": case "80M": case "60M": case "40M": return bandConds[`80m-40m-${timeKey}`] || "FAIR";
       case "30M": case "20M": return bandConds[`30m-20m-${timeKey}`] || "FAIR";
       case "17M": case "15M": return bandConds[`17m-15m-${timeKey}`] || "FAIR";
       case "12M": case "10M": return bandConds[`12m-10m-${timeKey}`] || "FAIR";
@@ -881,13 +883,15 @@ export default function Page() {
   };
 
   useEffect(() => {
+    const stampSync = () => setLastSync(new Date().toISOString().substring(11, 19) + " UTC");
     parseLiveQrzData();
     fetchLiveTacticalFeeds();
     fetchSolarData();
     fetchLocalTacticalWeather();
+    stampSync();
 
-    const qrzInterval = setInterval(parseLiveQrzData, 300000);        
-    const feedInterval = setInterval(fetchLiveTacticalFeeds, 60000);   
+    const qrzInterval = setInterval(() => { parseLiveQrzData(); stampSync(); }, 300000);        
+    const feedInterval = setInterval(() => { fetchLiveTacticalFeeds(); stampSync(); }, 60000);   
     const solarInterval = setInterval(fetchSolarData, 1800000);        
     const weatherInterval = setInterval(fetchLocalTacticalWeather, 300000); 
 
@@ -898,6 +902,17 @@ export default function Page() {
       clearInterval(weatherInterval);
     };
   }, []);
+
+  // Center the globe camera on the station QTH (Ottawa, KS) once it mounts
+  useEffect(() => {
+    if (!showWorkspace) return;
+    const t = setTimeout(() => {
+      try {
+        globeRef.current?.pointOfView({ lat: 38.6, lng: -95.3, altitude: 2.2 }, 0);
+      } catch {}
+    }, 600);
+    return () => clearTimeout(t);
+  }, [showWorkspace]);
 
   useEffect(() => {
     const qrzLabels = geoArcs.map(arc => ({
@@ -1187,6 +1202,7 @@ export default function Page() {
             <span className="status-bracket">[<span className="status-text">{loading ? "SYNCING" : "SYS_OK"}</span>]</span>
           </button>
           <span className="status-bracket">[<span className="status-text" style={{ color: "#ffaa00" }}>{isLiveStream ? "LIVE_FEED" : "STANDBY"}</span>]</span>
+          <span className="status-bracket">[<span className="status-text">LAST SYNC {lastSync}</span>]</span>
         </div>
       </header>
 
@@ -1331,10 +1347,10 @@ US HF Band Limits:
               <div className="data-row tactical-tooltip-trigger" style={{ borderBottom: "none", marginBottom: "0.5rem" }} data-blurb="The general atmospheric stability layout. NORMAL/QUIET indicates a locked magnetosphere ideal for long-distance greyline skips; ACTIVE warns that paths may degrade."><span className="data-label">GEOMAG FIELD</span><span className="data-value txt-neon-green" style={{ fontSize: "0.75rem" }}>{conditions}</span></div>
               
               <div style={{ color: "#ffaa00", fontSize: "0.7rem", fontWeight: "700", borderTop: "1px dashed rgba(0, 255, 102, 0.15)", paddingTop: "0.75rem", paddingBottom: "0.25rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>HF Band Real-Time Profiles</div>
-              <div className="data-row"><span className="data-label">160M Propagation</span><span className={`data-value ${getColorClass(getPropRating("80M"))}`}>[{getPropRating("80M")}]</span></div>
+              <div className="data-row"><span className="data-label">160M Propagation</span><span className={`data-value ${getColorClass(getPropRating("160M"))}`}>[{getPropRating("160M")}]</span></div>
               <div className="data-row"><span className="data-label">80M Propagation</span><span className={`data-value ${getColorClass(getPropRating("80M"))}`}>[{getPropRating("80M")}]</span></div>
-              <div className="data-row"><span className="data-label">60M Propagation</span><span className={`data-value ${getColorClass(getPropRating("80M"))}`}>[{getPropRating("80M")}]</span></div>
-              <div className="data-row"><span className="data-label">40M Propagation</span><span className={`data-value ${getColorClass(getPropRating("80M"))}`}>[{getPropRating("80M")}]</span></div>
+              <div className="data-row"><span className="data-label">60M Propagation</span><span className={`data-value ${getColorClass(getPropRating("60M"))}`}>[{getPropRating("60M")}]</span></div>
+              <div className="data-row"><span className="data-label">40M Propagation</span><span className={`data-value ${getColorClass(getPropRating("40M"))}`}>[{getPropRating("40M")}]</span></div>
               <div className="data-row"><span className="data-label">30M Propagation</span><span className={`data-value ${getColorClass(getPropRating("30M"))}`}>[{getPropRating("30M")}]</span></div>
               <div className="data-row forced-row-reset"><span className="data-label forced-label-reset">20M Propagation</span><span className={`data-value ${getColorClass(getPropRating("20M"))}`}>[{getPropRating("20M")}]</span></div>
               <div className="data-row"><span className="data-label">17M Propagation</span><span className={`data-value ${getColorClass(getPropRating("17M"))}`}>[{getPropRating("17M")}]</span></div>
@@ -1418,9 +1434,10 @@ US HF Band Limits:
                 </div>
               </div>
               
-              <div style={{ width: "100%", height: "100%", cursor: "grab", transform: isMobileScreen ? "scale(0.72) translateY(35px)" : "scale(0.72)", transformOrigin: "center center" }}>
+              <div style={{ width: "100%", height: "100%", cursor: "grab", transform: isMobileScreen ? "scale(0.95) translateY(35px)" : "scale(0.95)", transformOrigin: "center center" }}>
                 {showWorkspace && (
                   <GlobeEngine
+                    ref={globeRef}
                     width={dimensions.width}
                     height={dimensions.height}
                     backgroundColor="#020403"
