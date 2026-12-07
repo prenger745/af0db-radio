@@ -1584,7 +1584,7 @@ US HF Band Limits:
                         </td>
                       </tr>
                     ) : (
-                      logs.slice(0, 19).map((qso, index) => (
+                      logs.slice(0, 21).map((qso, index) => (
                         <tr key={index}>
                           <td style={{ fontWeight: "700", color: "#ffffff", fontSize: "0.9rem" }} className="panel-mono-data">
                             {qso.callsign}
@@ -1681,7 +1681,7 @@ US HF Band Limits:
                       : ">> CONNECTING TO PSKREPORTER MQTT STREAM..."}
                   </div>
                 ) : (
-                  pskSpots.slice(0, 12).map((spot, i) => (
+                  pskSpots.slice(0, 18).map((spot, i) => (
                     <div key={i} style={{ borderBottom: "1px dashed rgba(0,255,102,0.1)", padding: "0.4rem 0", fontSize: "0.75rem", display: "flex", justifyContent: "space-between" }}>
                       <div>
                         RCVR: <span style={{ color: "#a855f7", fontWeight: 700 }}>{spot.receiverCall}</span>
