@@ -1673,7 +1673,7 @@ US HF Band Limits:
                   <Laptop style={{ width: "16px", height: "16px", color: "#a855f7" }} /> PSK FOOTPRINT REGISTRY (FT8)
                 </button>
               </div>
-              <div className="ticker-scroller-box" style={{ flex: 1 }}>
+              <div className="ticker-scroller-box" style={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
                 {pskSpots.length === 0 ? (
                   <div style={{ fontSize: "0.7rem", color: "#4e6e58", padding: "1.5rem 1rem", fontStyle: "italic", textAlign: "center" }}>
                     {pskConnected
@@ -1681,7 +1681,7 @@ US HF Band Limits:
                       : ">> CONNECTING TO PSKREPORTER MQTT STREAM..."}
                   </div>
                 ) : (
-                  pskSpots.map((spot, i) => (
+                  pskSpots.slice(0, 12).map((spot, i) => (
                     <div key={i} style={{ borderBottom: "1px dashed rgba(0,255,102,0.1)", padding: "0.4rem 0", fontSize: "0.75rem", display: "flex", justifyContent: "space-between" }}>
                       <div>
                         RCVR: <span style={{ color: "#a855f7", fontWeight: 700 }}>{spot.receiverCall}</span>
