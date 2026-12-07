@@ -49,6 +49,7 @@ interface PotaSpot {
   time: string;
   lat: number;
   lng: number;
+  hasCoords: boolean;
 }
 
 interface AppPskSpot {
@@ -172,6 +173,7 @@ export default function Page() {
   const [landmasses, setLandmasses] = useState<any[]>([]);
 
   const [potaSpots, setPotaSpots] = useState<PotaSpot[]>([]);
+  const [potaNearbyOnly, setPotaNearbyOnly] = useState<boolean>(false);
   const [pskSpots, setPSKSpots] = useState<AppPskSpot[]>([]);
   const [pskConnected, setPskConnected] = useState<boolean>(false);
   const [globeLabels, setGlobeLabels] = useState<any[]>([]);
@@ -747,7 +749,8 @@ export default function Page() {
             mode: spot.mode || "SSB",
             time: spot.spotTime ? spot.spotTime.substring(11, 16) : "—",
             lat: parseFloat(spot.latitude) || 39.8283,
-            lng: parseFloat(spot.longitude) || -98.5795
+            lng: parseFloat(spot.longitude) || -98.5795,
+            hasCoords: !isNaN(parseFloat(spot.latitude)) && !isNaN(parseFloat(spot.longitude))
           }));
           setPotaSpots(formattedPota);
         }
@@ -943,6 +946,24 @@ export default function Page() {
   }, [geoArcs, potaSpots]);
 
   const propArray = getCalculatedPropagationArray();
+
+  // POTA "nearby" filter: parks within 250 miles of Ottawa, KS (38.6, -95.3).
+  // Spots without real coordinates stay visible (fail open).
+  const QTH_LAT = 38.6;
+  const QTH_LNG = -95.3;
+  const POTA_NEARBY_MILES = 250;
+  const potaDistanceMiles = (lat: number, lng: number) => {
+    const r = 3958.8;
+    const dLat = (lat - QTH_LAT) * Math.PI / 180;
+    const dLng = (lng - QTH_LNG) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(QTH_LAT * Math.PI / 180) * Math.cos(lat * Math.PI / 180) *
+      Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * r * Math.asin(Math.sqrt(a));
+  };
+  const visiblePotaSpots = potaNearbyOnly
+    ? potaSpots.filter((s) => !s.hasCoords || potaDistanceMiles(s.lat, s.lng) <= POTA_NEARBY_MILES)
+    : potaSpots;
 
   return (
     <div className="app-container">
@@ -1619,12 +1640,17 @@ US HF Band Limits:
                 <button className="tactical-tooltip-trigger" data-blurb="A live spotting list tracking active radio operators transmitting from State and National Parks globally.">
                   <Signal style={{ width: "16px", height: "16px", color: "#00ff66" }} /> LIVE POTA SPOTS NET
                 </button>
+                <button onClick={() => setPotaNearbyOnly(!potaNearbyOnly)} title="Show only activations at parks within 250 miles of Ottawa, KS" style={{ fontFamily: "monospace", fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em", color: potaNearbyOnly ? "#020403" : "#00ff66", background: potaNearbyOnly ? "#00ff66" : "transparent", border: "1px solid rgba(0, 255, 102, 0.4)", borderRadius: "3px", padding: "0.25rem 0.5rem", cursor: "pointer" }}>
+                  {potaNearbyOnly ? "NEARBY: ON" : "NEARBY: OFF"}
+                </button>
               </div>
               <div className="ticker-scroller-box" style={{ flex: 1 }}>
                 {potaSpots.length === 0 ? (
                   <div style={{ fontSize: "0.75rem", color: "#4e6e58", padding: "1rem" }}>Fetching live park grid channels...</div>
+                ) : visiblePotaSpots.length === 0 ? (
+                  <div style={{ fontSize: "0.75rem", color: "#4e6e58", padding: "1rem" }}>No activations within 250 miles of Ottawa right now.</div>
                 ) : (
-                  potaSpots.map((spot, i) => (
+                  visiblePotaSpots.map((spot, i) => (
                     <div key={i} style={{ borderBottom: "1px dashed rgba(0,255,102,0.1)", padding: "0.4rem 0", fontSize: "0.75rem", display: "flex", justifyContent: "space-between" }}>
                       <div>
                         <span style={{ color: "#00ff66", fontWeight: 700 }}>{spot.activator}</span>
