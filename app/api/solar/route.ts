@@ -1,27 +1,31 @@
 import { NextResponse } from 'next/server';
 
-// Forces Vercel to run this on the server every time instead of caching a static response
-export const dynamic = 'force-dynamic'; 
+// Forces Vercel to run this on the server instead of prerendering a static response.
+// Freshness is handled by the CDN cache header on the response below.
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    // Adding a timestamp query parameter completely obliterates any cached versions
-    const targetUrl = `https://www.hamqsl.com/solarxml.php?_=${Date.now()}`;
-    
-    const res = await fetch(targetUrl, {
+    const res = await fetch('https://www.hamqsl.com/solarxml.php', {
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         "Accept": "application/xml, text/xml, */*"
       },
-      cache: 'no-store' // Strictly forbids Next.js from memorizing this fetch
+      cache: 'no-store'
     });
-    
+
     if (!res.ok) throw new Error(`N0NBH Server Rejected Connection: ${res.status}`);
-    
+
     const xml = await res.text();
-    return new NextResponse(xml, { headers: { "Content-Type": "application/xml" } });
+    return new NextResponse(xml, {
+      headers: {
+        "Content-Type": "application/xml",
+        "Cache-Control": "public, s-maxage=600, stale-while-revalidate=60"
+      }
+    });
   } catch (error: any) {
+    // Details stay in the server log; clients get a generic error.
     console.error("Solar Fetch Error:", error.message);
-    return NextResponse.json({ error: "Failed to fetch solar data", details: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Failed to fetch solar data" }, { status: 500 });
   }
 }
