@@ -209,8 +209,7 @@ export default function Page() {
 
     const loadLandmasses = async () => {
       const urls = [
-        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
-        "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson"
+        "/geo/ne_110m_admin_0_countries.geojson"
       ];
       for (const url of urls) {
         try {
@@ -508,102 +507,17 @@ export default function Page() {
       const res = await fetch("/api/qrz");
       if (!res.ok) throw new Error("Proxy offline");
       const json = await res.json();
-      if (json.error || !json.data) throw new Error("No data");
-
-      const cleanText = json.data.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+      if (json.error || !Array.isArray(json.qsos)) throw new Error("No data");
 
       const currentHour = new Date().getUTCHours();
       setIsNight(currentHour < 11 || currentHour > 23);
 
-      const countMatch = cleanText.match(/(?:COUNT|TOTAL)=([0-9,]+)/i) || cleanText.match(/(?:count|qsos)=([0-9,]+)/i);
-      const confirmedMatch = cleanText.match(/(?:CONFIRMED|CQSL)=([0-9,]+)/i) || cleanText.match(/<cqsl>([0-9,]+)/i);
-      const dxccMatch = cleanText.match(/(?:DXCC|DXCC_COUNT)=([0-9,]+)/i) || cleanText.match(/<dxcc>([0-9,]+)/i);
-
-      let adifContent = cleanText.includes("ADIF=") ? cleanText.split(/ADIF=/i)[1] : cleanText;
-      const allParsedLogs: QSO[] = [];
-      
-      const records = adifContent.split(/<eor>/i);
-
-      for (const record of records) {
-        if (!record.trim()) continue;
-        const extractTag = (tag: string) => {
-          const m = record.match(new RegExp(`<${tag}:\\d+>([^<]*)`, "i"));
-          return m ? m[1].trim() : "";
-        };
-
-        const call = extractTag("call");
-        if (!call) continue;
-
-        const rD = extractTag("qso_date");
-        const fD = rD.length === 8 ? `${rD.substring(0, 4)}-${rD.substring(4, 6)}-${rD.substring(6, 8)}` : rD;
-        const rT = extractTag("time_on");
-        const fT = rT.length >= 4 ? `${rT.substring(0, 2)}:${rT.substring(2, 4)}` : rT;
-        
-        const countryString = extractTag("country");
-        const qslStatus = extractTag("qsl_rcvd").toUpperCase();
-        const lotwStatus = extractTag("lotw_qsl_rcvd").toUpperCase();
-        const eqslStatus = extractTag("eqsl_qsl_rcvd").toUpperCase();
-        const qrzStatus = extractTag("qrzcom_qsl_rcvd").toUpperCase();
-
-        const itemGrid = extractTag("gridsquare") || "—";
-        const rawLatStr = extractTag("lat");
-        const rawLngStr = extractTag("lon");
-
-        let decimalLat = 0;
-        let decimalLng = 0;
-
-        if (rawLatStr && rawLngStr) {
-          const latParts = rawLatStr.match(/([NS])\s*(\d+)\s+([\d.]+)/i);
-          const lngParts = rawLngStr.match(/([EW])\s*(\d+)\s+([\d.]+)/i);
-          
-          if (latParts && lngParts) {
-            decimalLat = parseInt(latParts[2]) + parseFloat(latParts[3]) / 60;
-            if (latParts[1].toUpperCase() === "S") decimalLat *= -1;
-            
-            decimalLng = parseInt(lngParts[2]) + parseFloat(lngParts[3]) / 60;
-            if (lngParts[1].toUpperCase() === "W") decimalLng *= -1;
-          }
-        }
-
-        if ((decimalLat === 0 && decimalLng === 0) && itemGrid && itemGrid.length >= 4) {
-          const g = itemGrid.toUpperCase();
-          const lonField = (g.charCodeAt(0) - 65) * 20 - 180;
-          const latField = (g.charCodeAt(1) - 65) * 10 - 90;
-          const lonSquare = parseInt(g.charAt(2)) * 2;
-          const latSquare = parseInt(g.charAt(3)) * 1;
-          if (!isNaN(lonField) && !isNaN(latField) && !isNaN(lonSquare) && !isNaN(latSquare)) {
-            decimalLng = lonField + lonSquare + 1;
-            decimalLat = latField + latSquare + 0.5;
-          }
-        }
-
-        allParsedLogs.push({
-          callsign: call.toUpperCase().replace(/0/g, "Ø"),
-          date: fD,
-          time: fT,
-          band: extractTag("band") || "—",
-          mode: extractTag("mode") || "—",
-          rstS: extractTag("rst_sent") || "59",
-          rstR: extractTag("rst_rcvd") || "59",
-          grid: itemGrid,
-          country: countryString,
-          qslRcvd: qslStatus,
-          lotwRcvd: lotwStatus,
-          eqslRcvd: eqslStatus,
-          qrzRcvd: qrzStatus,
-          lat: decimalLat,
-          lng: decimalLng
-        });
-      }
-
-      const sortedLogs = allParsedLogs.sort((a, b) => {
-        const dA = `${a.date.replace(/-/g, '')}T${a.time.replace(/:/g, '')}`;
-        const dB = `${b.date.replace(/-/g, '')}T${b.time.replace(/:/g, '')}`;
-        return dB.localeCompare(dA);
-      });
+      // /api/qrz parses the logbook server-side and returns only the 23 most
+      // recent QSOs (newest first) plus the QRZ STATUS totals.
+      const sortedLogs: QSO[] = json.qsos;
 
       if (sortedLogs.length > 0) {
-        const newestLogs = sortedLogs.slice(0, 23);
+        const newestLogs = sortedLogs;
         setLogs(newestLogs);
         setIsLiveStream(true);
 
@@ -612,9 +526,9 @@ export default function Page() {
           ? `${rawBand.substring(0, rawBand.length - 1)} Meters` 
           : `${rawBand} Meters`;
 
-        const parsedGlobalCount = json.count ? parseInt(json.count) : (countMatch ? parseInt(countMatch[1].replace(/,/g, '')) : HARD_FLOOR_TOTAL);
-        const parsedGlobalCqsl = json.confirmed ? parseInt(json.confirmed) : (confirmedMatch ? parseInt(confirmedMatch[1].replace(/,/g, '')) : HARD_FLOOR_CONFIRMED);
-        const parsedGlobalDxcc = json.dxcc ? parseInt(json.dxcc) : (dxccMatch ? parseInt(dxccMatch[1].replace(/,/g, '')) : HARD_FLOOR_DXCC);
+        const parsedGlobalCount = json.count ? parseInt(json.count) : HARD_FLOOR_TOTAL;
+        const parsedGlobalCqsl = json.confirmed ? parseInt(json.confirmed) : HARD_FLOOR_CONFIRMED;
+        const parsedGlobalDxcc = json.dxcc ? parseInt(json.dxcc) : HARD_FLOOR_DXCC;
 
         const finalCalculatedTotal = Math.max(HARD_FLOOR_TOTAL, parsedGlobalCount);
         const finalCalculatedConfirmed = Math.max(HARD_FLOOR_CONFIRMED, parsedGlobalCqsl);
@@ -737,7 +651,7 @@ export default function Page() {
 
   async function fetchLiveTacticalFeeds() {
     try {
-      const potaRes = await fetch("/api/pota?_=" + Date.now(), { cache: "no-store" });
+      const potaRes = await fetch("/api/pota");
       if (potaRes.ok) {
         const rawSpots = await potaRes.json();
         if (Array.isArray(rawSpots)) {
@@ -760,7 +674,7 @@ export default function Page() {
 
   async function fetchSolarData() {
     try {
-      const res = await fetch("/api/solar?_=" + Date.now(), { cache: "no-store" });
+      const res = await fetch("/api/solar");
       if (!res.ok) return;
       const xmlText = await res.text();
       
