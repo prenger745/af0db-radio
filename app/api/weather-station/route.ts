@@ -3,8 +3,20 @@ import { NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+// In-memory cache (mirrors /api/psk and /api/qrz): Vercel does not reliably
+// pass route-handler Cache-Control headers through for dynamic routes, so
+// upstream Ecowitt calls are throttled here as well.
+const CACHE_TTL_MS = 2 * 60 * 1000;
+let wxCache: { timestamp: number; payload: Record<string, string> } | null = null;
+
 export async function GET() {
   try {
+    if (wxCache && Date.now() - wxCache.timestamp < CACHE_TTL_MS) {
+      return NextResponse.json(wxCache.payload, {
+        headers: { 'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=60' }
+      });
+    }
+
     const APP_KEY = process.env.ECOWITT_APP_KEY;
     const API_KEY = process.env.ECOWITT_API_KEY;
     const MAC = process.env.ECOWITT_MAC;
@@ -40,7 +52,7 @@ export async function GET() {
     const rawSolar = solarAndUvi.solar?.value ?? solarAndUvi.solar_radiation?.value ?? json.data?.solar?.value ?? "——";
     const rawUvi = solarAndUvi.uvi?.value ?? solarAndUvi.uv?.value ?? json.data?.uvi?.value ?? "0";
 
-    return NextResponse.json({
+    const payload = {
       temp: outdoor.temperature?.value?.toString() ?? "——",
       humidity: outdoor.humidity?.value?.toString() ?? "——",
       windSpeed: wind.wind_speed?.value?.toString() ?? "0",
@@ -48,6 +60,12 @@ export async function GET() {
       baro: pressure.relative?.value?.toString() ?? "——",
       solRad: rawSolar.toString(),
       uvi: rawUvi.toString()
+    };
+    wxCache = { timestamp: Date.now(), payload };
+
+    return NextResponse.json(payload, {
+      // The dashboard polls every 5 minutes; caching absorbs most polls.
+      headers: { 'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=60' }
     });
 
   } catch (error: any) {
