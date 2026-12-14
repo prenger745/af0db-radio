@@ -26,7 +26,8 @@ export async function GET() {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         "Accept": "application/xml, text/xml, */*"
       },
-      cache: 'no-store'
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8000)
     });
 
     if (!res.ok) throw new Error(`N0NBH Server Rejected Connection: ${res.status}`);
