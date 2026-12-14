@@ -31,16 +31,21 @@ export async function GET() {
     const res = await fetch(url, {
       cache: 'no-store',
       headers: { 'Accept': 'application/json' },
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!res.ok) {
-      return NextResponse.json({ error: `Ecowitt Connection Error: ${res.status}` }, { status: res.status });
+      // Generic 502 like the other routes: do not pass the upstream status
+      // or message through to clients.
+      console.error(`Ecowitt upstream returned HTTP ${res.status}`);
+      return NextResponse.json({ error: 'Ecowitt Connection Error' }, { status: 502 });
     }
 
     const json = await res.json();
 
     if (json.code !== 0) {
-      return NextResponse.json({ error: json.msg || 'Ecowitt rejected handshake specifications' }, { status: 400 });
+      console.error(`Ecowitt rejected the request (code ${json.code})`);
+      return NextResponse.json({ error: 'Ecowitt Connection Error' }, { status: 502 });
     }
 
     const outdoor = json.data?.outdoor || {};
@@ -69,7 +74,7 @@ export async function GET() {
     });
 
   } catch (error: any) {
-    console.error("Ecowitt Advanced Proxy Error:", error);
+    console.error("Ecowitt Advanced Proxy Error:", error.message);
     return NextResponse.json({ error: "Failed to compile complete instrument string payload" }, { status: 500 });
   }
 }
