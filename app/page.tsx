@@ -3,6 +3,7 @@ import React, { useEffect, useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import { Radio, Laptop, Compass, History, Signal, Globe, Cpu, ChevronRight, Sun, Volume2, VolumeX } from "lucide-react";
 import BandConditionDashboard from "../components/BandConditionDashboard";
+import SesTicker from "../components/SesTicker";
 
 // NEXT 14 WEBGL DYNAMIC LAYOUT ENGINE
 const GlobeEngine = dynamic(() => import("react-globe.gl").then((mod) => mod.default), {
@@ -928,6 +929,8 @@ export default function Page() {
           <span className="status-bracket">[<span className="status-text">LAST SYNC {lastSync}</span>]</span>
         </div>
       </header>
+
+      <SesTicker />
 
       <section style={{ background: "rgba(0, 255, 102, 0.02)", border: "1px dashed rgba(0, 255, 102, 0.15)", borderRadius: "4px", padding: "0.5rem 0.75rem", marginBottom: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.65rem", fontWeight: 600, letterSpacing: "0.08em", color: "#4e6e58", flexWrap: "wrap", gap: "0.5rem" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>

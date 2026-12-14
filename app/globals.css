@@ -244,3 +244,102 @@
            overrode the status color class, so PATH_DEGRADED rendered green. */
         @keyframes pulse-glow { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
         .ticker-scroller-box { height: 120px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(0, 255, 102, 0.2) transparent; }
+
+        /* SPECIAL EVENT STATIONS TICKER (components/SesTicker.tsx) — same data
+           as /ses-feed.xml. CSS-only marquee: the track holds two identical
+           copies of the item list and translates -50% for a seamless loop. */
+        .ses-ticker {
+          background: #060907;
+          border: 1px solid rgba(0, 255, 102, 0.2);
+          border-radius: 4px;
+          box-shadow: inset 0 0 15px rgba(0, 255, 102, 0.05), 0 4px 20px rgba(0,0,0,0.8);
+          margin-bottom: 1rem;
+          overflow: hidden;
+          position: relative;
+          z-index: 10;
+        }
+        .ses-ticker-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+          padding: 0.45rem 0.75rem;
+          border-bottom: 1px dashed rgba(0, 255, 102, 0.15);
+          font-size: 0.65rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+        }
+        .ses-ticker-title { color: #ffaa00; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+        .ses-ticker-counts { color: #4e6e58; }
+        .ses-feed-link {
+          color: #4e6e58;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          gap: 0.35rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          white-space: nowrap;
+        }
+        .ses-feed-link:hover { color: #00ff66; }
+        .ses-ticker-viewport { overflow: hidden; padding: 0.5rem 0; }
+        .ses-ticker-track {
+          display: flex;
+          width: max-content;
+          animation-name: ses-ticker-scroll;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+        }
+        .ses-ticker:hover .ses-ticker-track { animation-play-state: paused; }
+        @keyframes ses-ticker-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .ses-ticker-copy { display: flex; align-items: center; flex-shrink: 0; }
+        .ses-item {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          white-space: nowrap;
+          font-size: 0.72rem;
+          padding: 0 0.25rem;
+        }
+        .ses-sep { color: rgba(0, 255, 102, 0.25); font-size: 0.72rem; padding: 0 0.9rem; }
+        .ses-dot {
+          width: 7px; height: 7px; border-radius: 50%;
+          background-color: #00ff66;
+          box-shadow: 0 0 8px rgba(0, 255, 102, 0.8);
+          display: inline-block;
+          animation: pulse-glow 2s infinite ease-in-out;
+          flex-shrink: 0;
+        }
+        .ses-badge {
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          padding: 0.12rem 0.35rem;
+          border-radius: 3px;
+          flex-shrink: 0;
+        }
+        .ses-badge-onair { border: 1px solid rgba(0, 255, 102, 0.5); color: #00ff66; background: rgba(0, 255, 102, 0.06); }
+        .ses-badge-upcoming { border: 1px solid rgba(255, 170, 0, 0.45); color: #ffaa00; background: rgba(255, 170, 0, 0.05); }
+        .ses-callsign { color: #ffffff; font-weight: 800; }
+        .ses-item-active .ses-callsign { color: #00ff66; }
+        .ses-name { color: #c2decb; font-weight: 600; }
+        .ses-details { color: #00f2ff; }
+        .ses-when { color: #688a73; font-weight: 600; }
+        .ses-item-upcoming .ses-when { color: #ffaa00; }
+        .ses-ticker-standby {
+          font-size: 0.7rem;
+          color: #4e6e58;
+          font-style: italic;
+          padding: 0.1rem 0.75rem;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ses-ticker-track { animation: none; }
+          .ses-dot { animation: none; }
+        }
