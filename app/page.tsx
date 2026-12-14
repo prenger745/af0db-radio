@@ -98,6 +98,17 @@ function maidenheadToLatLng(grid: string): { lat: number; lng: number } | null {
   return { lat, lng };
 }
 
+// Escape untrusted strings before they are interpolated into the HTML
+// tooltip markup returned to react-globe.gl (which injects it into the DOM).
+function escHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function useTypewriter(text: string, speed: number = 35, delay: number = 400) {
   const [displayedText, setDisplayedText] = useState("");
 
@@ -128,15 +139,10 @@ function useTypewriter(text: string, speed: number = 35, delay: number = 400) {
 export default function Page() {
   const [logs, setLogs] = useState<QSO[]>([]);
   
-  // VERIFIED SAFE SYSTEM BOUNDARY LIMITS - Updated to force 952 bypass
-  const HARD_FLOOR_TOTAL = 1204;
-  const HARD_FLOOR_CONFIRMED = 952;
-  const HARD_FLOOR_DXCC = 84;
-
   const [stats, setStats] = useState<StationMetrics>({
-    totalQsos: HARD_FLOOR_TOTAL.toString(),
-    confirmed: HARD_FLOOR_CONFIRMED.toString(),
-    dxcc: HARD_FLOOR_DXCC.toString(),
+    totalQsos: "0",
+    confirmed: "0",
+    dxcc: "0",
     currentBand: "20 Meters",
     currentMode: "FT8"
   });
@@ -367,7 +373,12 @@ export default function Page() {
                 const data = JSON.parse(text);
                 const rcvr = String(data.rc || "").toUpperCase();
                 const grid = String(data.rl || "").toUpperCase();
-                if (rcvr) {
+                // PSK Reporter fields are supplied by arbitrary stations
+                // worldwide: only accept strict callsign / Maidenhead
+                // locator character sets before the data reaches state.
+                const CALLSIGN_RE = /^[A-Z0-9/]{3,15}$/;
+                const LOCATOR_RE = /^[A-R]{2}[0-9]{2}([A-X]{2}([0-9]{2})?)?$/;
+                if (rcvr && CALLSIGN_RE.test(rcvr) && (!grid || LOCATOR_RE.test(grid))) {
                   const coords = maidenheadToLatLng(grid) || { lat: 39.8283, lng: -98.5795 };
                   const snrNum = Number(data.rp);
                   const snr = !isNaN(snrNum) ? `${snrNum > 0 ? "+" : ""}${snrNum} dB` : "—";
@@ -510,7 +521,7 @@ export default function Page() {
       if (json.error || !Array.isArray(json.qsos)) throw new Error("No data");
 
       const currentHour = new Date().getUTCHours();
-      setIsNight(currentHour < 11 || currentHour > 23);
+      setIsNight(currentHour < 11 || currentHour >= 23);
 
       // /api/qrz parses the logbook server-side and returns only the 23 most
       // recent QSOs (newest first) plus the QRZ STATUS totals.
@@ -526,18 +537,16 @@ export default function Page() {
           ? `${rawBand.substring(0, rawBand.length - 1)} Meters` 
           : `${rawBand} Meters`;
 
-        const parsedGlobalCount = json.count ? parseInt(json.count) : HARD_FLOOR_TOTAL;
-        const parsedGlobalCqsl = json.confirmed ? parseInt(json.confirmed) : HARD_FLOOR_CONFIRMED;
-        const parsedGlobalDxcc = json.dxcc ? parseInt(json.dxcc) : HARD_FLOOR_DXCC;
-
-        const finalCalculatedTotal = Math.max(HARD_FLOOR_TOTAL, parsedGlobalCount);
-        const finalCalculatedConfirmed = Math.max(HARD_FLOOR_CONFIRMED, parsedGlobalCqsl);
-        const finalCalculatedDxcc = Math.max(HARD_FLOOR_DXCC, parsedGlobalDxcc);
+        // Display the QRZ STATUS totals exactly as returned; if a value is
+        // missing or unparseable, keep the last-known figure instead.
+        const parsedGlobalCount = json.count != null ? parseInt(json.count, 10) : NaN;
+        const parsedGlobalCqsl = json.confirmed != null ? parseInt(json.confirmed, 10) : NaN;
+        const parsedGlobalDxcc = json.dxcc != null ? parseInt(json.dxcc, 10) : NaN;
 
         setStats({
-          totalQsos: finalCalculatedTotal.toString(),
-          confirmed: finalCalculatedConfirmed.toString(),
-          dxcc: finalCalculatedDxcc.toString(),
+          totalQsos: Number.isFinite(parsedGlobalCount) ? parsedGlobalCount.toString() : stats.totalQsos,
+          confirmed: Number.isFinite(parsedGlobalCqsl) ? parsedGlobalCqsl.toString() : stats.confirmed,
+          dxcc: Number.isFinite(parsedGlobalDxcc) ? parsedGlobalDxcc.toString() : stats.dxcc,
           currentBand: displayBand,
           currentMode: newestLogs[0].mode || "FT8"
         });
@@ -597,7 +606,7 @@ export default function Page() {
         }
       }
     } catch (err) {
-      console.warn(err);
+      // QRZ feed unavailable: keep last-known logbook data on screen.
     } finally {
       setLoading(false);
     }
@@ -644,7 +653,6 @@ export default function Page() {
         setWeather(prev => ({ ...prev, condition: "OFFLINE_LINK" }));
       }
     } catch (e) {
-      console.warn("Shack PWS Connection Interrupted:", e);
       setWeather(prev => ({ ...prev, condition: "LINK_ERROR" }));
     }
   }
@@ -669,7 +677,7 @@ export default function Page() {
           setPotaSpots(formattedPota);
         }
       }
-    } catch (e) { console.warn("POTA Link Down", e); }
+    } catch (e) { /* POTA feed unavailable: keep last-known spots. */ }
   }
 
   async function fetchSolarData() {
@@ -744,7 +752,7 @@ export default function Page() {
         "2m-night": extractBand("2m", "night"),
       });
 
-    } catch (err) { console.warn(err); }
+    } catch (err) { /* Solar feed unavailable: keep last-known values. */ }
   }
 
   // AUTOMATED REAL-TIME RAY TRACING PROPAGATION SCORE LOGIC ENGINE
@@ -901,249 +909,6 @@ export default function Page() {
 
   return (
     <div className="app-container">
-      <style dangerouslySetInnerHTML={{__html: `
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body { max-width: 100vw; overflow-x: hidden; }
-        
-        body::before {
-          content: " ";
-          display: block;
-          position: fixed;
-          top: 0; left: 0; bottom: 0; right: 0;
-          background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
-          z-index: 9999;
-          background-size: 100% 4px;
-          pointer-events: none;
-        }
-
-        .app-container {
-          background-color: #030403;
-          color: #a3c2ae;
-          min-height: 100vh;
-          font-family: monospace;
-          box-sizing: border-box;
-          letter-spacing: 0.05em;
-          position: relative;
-          overflow-x: hidden;
-          max-width: 100vw;
-          padding: 1.5rem;
-        }
-
-        /* HEADER RESPONSIVE CSS */
-        .tactical-header {
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          justify-content: space-between;
-          width: 100%;
-          border-bottom: 1px solid rgba(0, 255, 102, 0.2);
-          padding-bottom: 1rem;
-          margin-bottom: 1rem;
-          gap: 0;
-        }
-        .header-h1 {
-          font-size: 1.35rem;
-          font-weight: 700;
-          color: #00ff66;
-          display: flex;
-          align-items: center;
-          gap: 0.6rem;
-          letter-spacing: -0.01em;
-          text-shadow: 0 0 6px rgba(0,255,102,0.3);
-          line-height: 1.3;
-        }
-        .header-status-box {
-          display: flex;
-          gap: 0.5rem;
-          align-self: center;
-        }
-
-        /* PRODUCTION RESPONSIVE HUD PROPORTIONAL BOUNDS ENGINE */
-        .deck-workspace { 
-          display: grid; 
-          grid-template-columns: 1fr; 
-          gap: 1.5rem; 
-          opacity: 0;
-          transition: opacity 0.8s ease;
-        }
-        .deck-workspace.active { opacity: 1; }
-        
-        .right-side-subgrid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 1.5rem;
-          width: 100%;
-          align-items: start;
-        }
-
-        @media (min-width: 1024px) { 
-          .deck-workspace { grid-template-columns: minmax(320px, 24%) 1fr; gap: 1.5rem; } 
-          .right-side-subgrid { grid-template-columns: 1fr minmax(300px, 32%); alignItems: stretch; }
-          .triple-box-grid { grid-template-columns: repeat(3, 1fr); display: grid; gap: 0.75rem; }
-        }
-
-        /* CRITICAL MOBILE INTERFACE RE-ELEVATION TRIGGER OVERRIDES */
-        .terminal-panel {
-          background: #060907;
-          border: 1px solid rgba(0, 255, 102, 0.2);
-          border-radius: 4px;
-          padding: 1rem;
-          box-shadow: inset 0 0 15px rgba(0, 255, 102, 0.05), 0 4px 20px rgba(0,0,0,0.8);
-          width: 100%;
-          max-width: 100%;
-          position: relative;
-          z-index: 10;
-        }
-        @media (min-width: 640px) { .terminal-panel { padding: 1.25rem; } }
-
-        /* Injected dynamic stacking elevations lift container layers clear of lower panels when active */
-        .terminal-panel:hover, .aligned-metric-box:hover {
-          z-index: 90 !important;
-        }
-
-        .terminal-panel::before {
-          content: "+";
-          position: absolute;
-          top: 2px; left: 4px;
-          font-size: 9px; color: rgba(0, 255, 102, 0.4);
-        }
-
-        .panel-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0, 255, 102, 0.15); padding-bottom: 0.75rem; margin-bottom: 1rem; }
-        
-        .tactical-tooltip-trigger {
-          position: relative;
-          cursor: help;
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          font-size: 0.8rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          color: #ffaa00;
-          letter-spacing: 0.08em;
-          border: none;
-          background: transparent;
-          outline: none;
-          padding: 0;
-          text-align: left;
-          width: 100%;
-        }
-        
-        .tactical-tooltip-trigger::after {
-          content: attr(data-blurb);
-          position: absolute;
-          bottom: 130%;
-          left: 50%;
-          transform: translateX(-50%);
-          background: #040605;
-          border: 1px solid #00ff66;
-          border-radius: 4px;
-          color: #c2decb;
-          font-family: monospace;
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.03em;
-          line-height: 1.4;
-          padding: 0.75rem 1rem;
-          width: 260px;
-          white-space: pre-wrap; 
-          box-shadow: 0 15px 30px rgba(0,0,0,0.9);
-          opacity: 0;
-          visibility: hidden;
-          pointer-events: none;
-          z-index: 9999;
-          transition: opacity 0.15s ease, visibility 0.15s ease;
-        }
-
-        .downward-tooltip::after {
-          bottom: auto !important;
-          top: 130% !important;
-          box-shadow: 0 15px 30px rgba(0,0,0,0.95);
-        }
-
-        .tactical-tooltip-trigger:hover::after,
-        .tactical-tooltip-trigger:focus::after,
-        .tactical-tooltip-trigger:active::after {
-          opacity: 1;
-          visibility: visible;
-        }
-
-        .data-row { display: flex; justify-content: space-between; align-items: center; padding: 0.38rem 0; border-bottom: 1px solid rgba(0, 255, 102, 0.05); font-size: 0.8rem; background: transparent !important; position: relative; }
-        .data-label { color: #688a73 !important; text-transform: uppercase; font-size: 0.7rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
-        .data-value { font-weight: 600; text-align: right; color: #d0edd9; }
-        
-        .forced-row-reset { background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; border-radius: 0 !important; }
-        .forced-label-reset { color: #688a73 !important; font-weight: 600 !important; }
-
-        .matrix-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: left; }
-        .matrix-table th { background: #0a0f0c; border-bottom: 1px solid rgba(0, 255, 102, 0.2); padding: 0.75rem 0.5rem; color: #688a73; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; }
-        .matrix-table td { padding: 0.75rem 0.5rem; border-bottom: 1px solid rgba(0, 255, 102, 0.08); color: #c2decb; }
-        @media (min-width: 640px) { .matrix-table th, .matrix-table td { padding: 0.75rem 1rem; } }
-        .matrix-table tr:nth-child(even) { background: #080c09; }
-        .matrix-table tr:hover { background: rgba(0, 255, 102, 0.05); }
-
-        @media (max-width: 1023px) {
-          .app-container { padding: 0.75rem; }
-          .tactical-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-          .header-h1 { font-size: 0.9rem; letter-spacing: -0.05em; }
-          .deck-workspace { display: flex !important; flex-direction: column !important; gap: 0 !important; }
-          .mobile-unwrap { display: contents !important; }
-          .terminal-panel, .aligned-metric-box { margin-top: 0 !important; margin-bottom: 1rem !important; }
-          .log-table-wrapper { width: 100%; max-width: calc(100vw - 1.5rem); overflow-x: auto; }
-          
-          .panel-gear { order: 1 !important; }
-          .panel-active-band { order: 2 !important; margin-bottom: 0.75rem !important; }
-          .panel-triple { order: 3 !important; margin-bottom: 0.75rem !important; display: flex !important; flex-direction: column !important; gap: 0.75rem !important; }
-          .panel-triple .aligned-metric-box { margin-bottom: 0 !important; }
-          
-          .panel-dxcc { order: 4 !important; }
-          .panel-globe { order: 5 !important; }
-          .panel-logs { order: 6 !important; }
-          .panel-wx { order: 7 !important; }
-          .panel-solar { order: 8 !important; }
-          .panel-pota { order: 9 !important; }
-          .panel-psk { order: 10 !important; margin-bottom: 2rem !important; }
-          
-          .tactical-tooltip-trigger::after { width: 240px !important; left: 50% !important; transform: translateX(-50%) !important; }
-        }
-
-        .txt-neon-green { color: #00ff66; text-shadow: 0 0 6px rgba(0,255,102,0.4); }
-        .txt-solar-amber { color: #ffaa00; text-shadow: 0 0 4px rgba(255,170,0,0.3); }
-        .txt-aviation-blue { color: #00f2ff; text-shadow: 0 0 4px rgba(0,242,255,0.3); }
-        .status-bracket { font-size: 0.75rem; color: #334a3b; font-weight: 600; }
-        .status-text { color: #00ff66; font-weight: 700; }
-        .badge-mode-tactical { border: 1px solid rgba(0, 255, 102, 0.4); color: #00ff66; font-size: 10px; font-weight: 700; padding: 0.15rem 0.4rem; border-radius: 4px; background: rgba(0,255,102,0.03); }
-        .rst-s-box { color: #00ff66; font-weight: 600; }
-        .rst-r-box { color: #ff3333; font-weight: 600; }
-        .panel-mono-data { font-weight: 600; }
-        
-        .scene-tooltip {
-          background: #040605 !important;
-          border: 1px solid #00ff66 !important;
-          border-radius: 3px !important;
-          padding: 0.75rem 1rem !important;
-          font-family: monospace !important;
-          font-size: 11px !important;
-          box-shadow: 0 20px 40px rgba(0,0,0,0.9) !important;
-          color: #c2decb !important;
-          pointer-events: none !important;
-          max-width: 240px !important;
-          white-space: normal !important;
-          line-height: 1.4 !important;
-        }
-
-        .terminal-cursor::after {
-          content: "█";
-          animation: blink 0.9s step-start infinite;
-          margin-left: 2px;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
-        .hud-pulse { animation: pulse-glow 2s infinite ease-in-out; font-weight: 700; }
-        /* pulse-glow animates opacity only. It used to set color: #00ff66, which
-           overrode the status color class, so PATH_DEGRADED rendered green. */
-        @keyframes pulse-glow { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
-        .ticker-scroller-box { height: 120px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(0, 255, 102, 0.2) transparent; }
-      `}} />
 
       <header className="tactical-header">
         <div>
@@ -1421,10 +1186,10 @@ US HF Band Limits:
                     
                     arcLabel={(d: any) => `
                       <div class="scene-tooltip">
-                        <div style="font-weight:700; color:${d.color}; margin-bottom:0.25rem;">LOGGED CONTACT TRACE</div>
-                        <div>GRID SECTOR: <b>${d.gridKey || "—"}</b></div>
-                        <div>COUNTRY: <b>${d.country}</b></div>
-                        <div>OPERATORS: <b>${d.operators}</b></div>
+                        <div style="font-weight:700; color:${escHtml(d.color)}; margin-bottom:0.25rem;">LOGGED CONTACT TRACE</div>
+                        <div>GRID SECTOR: <b>${escHtml(d.gridKey || "—")}</b></div>
+                        <div>COUNTRY: <b>${escHtml(d.country)}</b></div>
+                        <div>OPERATORS: <b>${escHtml(d.operators)}</b></div>
                       </div>
                     `}
                     
@@ -1463,8 +1228,8 @@ US HF Band Limits:
                         return `
                           <div class="scene-tooltip">
                             <div style="font-weight:700; color:#00ff66; margin-bottom:0.25rem;">POTA ACTIVATION</div>
-                            <div>CALLSIGN: <b>${d.operators}</b></div>
-                            <div>PARK ID: <b>${d.gridKey}</b></div>
+                            <div>CALLSIGN: <b>${escHtml(d.operators)}</b></div>
+                            <div>PARK ID: <b>${escHtml(d.gridKey)}</b></div>
                           </div>
                         `;
                       }
@@ -1472,18 +1237,18 @@ US HF Band Limits:
                         return `
                           <div class="scene-tooltip">
                             <div style="font-weight:700; color:#a855f7; margin-bottom:0.25rem;">PSK RECEPTION NODE</div>
-                            <div>MONITOR: <b>${d.details.receiverCall}</b></div>
-                            <div>LOCATOR: <b>${d.details.grid}</b></div>
-                            <div>REPORTED SNR: <span style="color:#00ff66">${d.details.snr}</span></div>
+                            <div>MONITOR: <b>${escHtml(d.details.receiverCall)}</b></div>
+                            <div>LOCATOR: <b>${escHtml(d.details.grid)}</b></div>
+                            <div>REPORTED SNR: <span style="color:#00ff66">${escHtml(d.details.snr)}</span></div>
                           </div>
                         `;
                       }
                       return `
                         <div class="scene-tooltip">
-                          <div style="font-weight:700; color:${d.color}; margin-bottom:0.25rem;">LOGGED CONTACT</div>
-                          <div>GRID SECTOR: <b>${d.gridKey}</b></div>
-                          <div>COUNTRY: <b>${d.country}</b></div>
-                          <div>OPERATORS: <b>${d.operators}</b></div>
+                          <div style="font-weight:700; color:${escHtml(d.color)}; margin-bottom:0.25rem;">LOGGED CONTACT</div>
+                          <div>GRID SECTOR: <b>${escHtml(d.gridKey)}</b></div>
+                          <div>COUNTRY: <b>${escHtml(d.country)}</b></div>
+                          <div>OPERATORS: <b>${escHtml(d.operators)}</b></div>
                         </div>
                       `;
                     }}
