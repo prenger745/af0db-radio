@@ -29,7 +29,8 @@ export async function GET() {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         "Accept": "application/json"
       },
-      cache: 'no-store'
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8000)
     });
 
     if (!res.ok) throw new Error(`POTA API returned status: ${res.status}`);
