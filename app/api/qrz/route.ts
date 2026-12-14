@@ -125,7 +125,10 @@ function parseRecentQsos(fetchText: string): RecentQso[] {
 async function fetchQrzPayload(apiKey: string): Promise<QrzPayload> {
   // 1. FETCH STATUS AGGREGATES
   const statusUrl = `https://logbook.qrz.com/api?KEY=${apiKey}&ACTION=STATUS`;
-  const statusRes = await fetch(statusUrl, { cache: 'no-store' });
+  const statusRes = await fetch(statusUrl, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+  if (!statusRes.ok) {
+    throw new Error(`QRZ STATUS request failed with HTTP ${statusRes.status}`);
+  }
   const statusText = await statusRes.text();
 
   const statusData: Record<string, string> = {};
@@ -136,10 +139,27 @@ async function fetchQrzPayload(apiKey: string): Promise<QrzPayload> {
     }
   });
 
+  // QRZ reports application-level failures in the RESULT field even on an
+  // HTTP 200 response; anything other than RESULT=OK is an upstream failure.
+  if (statusData.result && statusData.result.toUpperCase() !== 'OK') {
+    throw new Error(`QRZ STATUS failed: ${statusData.reason || statusData.result}`);
+  }
+
   // 2. FETCH ADIF RECORDS (parsed server-side; raw ADIF never leaves the server)
   const fetchUrl = `https://logbook.qrz.com/api?KEY=${apiKey}&ACTION=FETCH`;
-  const fetchRes = await fetch(fetchUrl, { cache: 'no-store' });
+  const fetchRes = await fetch(fetchUrl, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+  if (!fetchRes.ok) {
+    throw new Error(`QRZ FETCH request failed with HTTP ${fetchRes.status}`);
+  }
   const fetchText = await fetchRes.text();
+
+  // The RESULT field lives in the key=value prefix ahead of the ADIF payload.
+  const fetchMeta = fetchText.split(/ADIF=/i)[0];
+  const fetchResult = fetchMeta.match(/RESULT=([^&]*)/i);
+  if (fetchResult && fetchResult[1].trim().toUpperCase() !== 'OK') {
+    const fetchReason = fetchMeta.match(/REASON=([^&]*)/i);
+    throw new Error(`QRZ FETCH failed: ${fetchReason ? fetchReason[1].trim() : fetchResult[1].trim()}`);
+  }
 
   return {
     qsos: parseRecentQsos(fetchText),
@@ -154,7 +174,7 @@ export async function GET() {
     const apiKey = process.env.QRZ_LOGBOOK_API_KEY;
 
     if (!apiKey) {
-      throw new Error('QRZ_API_KEY environment variable is missing.');
+      throw new Error('QRZ_LOGBOOK_API_KEY environment variable is missing.');
     }
 
     const now = Date.now();
@@ -164,7 +184,15 @@ export async function GET() {
       });
     }
 
-    const payload = await fetchQrzPayload(apiKey);
+    let payload: QrzPayload;
+    try {
+      payload = await fetchQrzPayload(apiKey);
+    } catch (upstreamError: any) {
+      // Upstream QRZ failure: answer 502 with the generic client message and
+      // do NOT cache the failure as an empty logbook.
+      console.error('QRZ Proxy Error:', upstreamError.message);
+      return NextResponse.json({ error: 'QRZ Proxy Offline' }, { status: 502 });
+    }
     qrzCache = { timestamp: now, payload };
 
     return NextResponse.json(payload, {
