@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-20",
   "events": [
     {
       "bands": [
@@ -356,27 +356,17 @@
       "start": "2026-12-18T00:00:00Z"
     },
     {
-      "bands": [
-        "40m",
-        "20m",
-        "17m"
-      ],
-      "callsign": "W3S",
-      "description": "Penn Wireless Association, Levittown, PA, commemorates U.S. Steel's Fairless Works, which began steel production on December 11, 1952 and drew the thousands of workers whose housing need drove Levittown's construction; December also marks Levittown's 1951 \"Opening Day\" of its Exhibit Center and sample homes.",
-      "end": "2026-12-20T02:00:00Z",
-      "frequencies": [
-        "7.200",
-        "14.250",
-        "18.135"
-      ],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "U.S. Steel Fairless Works (and Levittown \"Opening Day\")",
-      "qsl": "QSL via Penn Wireless Association, PO Box 925, Levittown, PA 19058.",
-      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-      "start": "2026-12-19T12:00:00Z"
+      "callsign": "EG26XMAS",
+      "name": "Christmas Special Event — URE Valencia",
+      "start": "2026-12-20T00:00:00Z",
+      "end": "2026-12-30T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "Members of URE Valencia (EA5URV) are active as EG26XMAS from Spain for Christmas, Dec 20-30, 2026 (DXZone calendar; dxqsl lists the run through Dec 31). The announcement gives dates only (no bands or modes specified), so start and end are shown as full UTC days. A Christmas-themed award is offered, with eQSLs available online.",
+      "qsl": "Christmas-themed award and eQSLs available online (per dxqsl).",
+      "source": "https://www.dxzone.com/events/?view=today&wk=30",
+      "listed": "2026-12-20"
     },
     {
       "bands": [
@@ -435,6 +425,44 @@
       "qsl": "Certificate & QSL via Tom Lang, Sahuarita, AZ (full address in the ARRL listing).",
       "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
       "start": "2026-12-27T17:00:00Z"
+    },
+    {
+      "callsign": "CS27Y",
+      "name": "REP Happy New Year 2027",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-01-07T23:59:59Z",
+      "bands": [
+        "160m",
+        "80m",
+        "40m",
+        "30m",
+        "20m",
+        "15m",
+        "10m"
+      ],
+      "modes": [
+        "CW",
+        "SSB",
+        "FM"
+      ],
+      "frequencies": [],
+      "description": "Members of the Portuguese amateur radio association Rede dos Emissores Portugueses (REP, CT1REP) ring in the New Year as CS27Y, Jan 1-7, 2027. Activity is planned on 160m, 80m, 40m, 30m, 20m, 15m and 10m in CW, SSB and FM, plus digital modes, VHF/UHF and satellites. Contacts count toward the REP Happy New Year 2027 certificate (at least 5 points; online log and certificate via RadioAwards.Club). The announcement gives dates only for the run, so start and end are shown as full UTC days.",
+      "qsl": "",
+      "source": "https://www.dxzone.com/events/news/?k=new",
+      "listed": "2026-12-20"
+    },
+    {
+      "callsign": "CR50NH",
+      "name": "CT4NH 50 Years in Amateur Radio",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-01-31T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "Luis, CT4NH, of Portugal is active as CR50NH throughout January 2027, marking five decades (50 years) in amateur radio. The announcement does not list bands or modes, and gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "QSL via LoTW or via home call CT4NH.",
+      "source": "https://www.dxzone.com/events/news/?k=new",
+      "listed": "2026-12-20"
     },
     {
       "callsign": "W2K",
