@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "events": [
     {
       "bands": [
@@ -316,44 +316,6 @@
       "qsl": "Certificate via Tricia Jaggard, N9WDG, Homewood, IL (full address in the ARRL listing).",
       "source": "https://www.arrl.org/special_events/search/page:1/model:Event",
       "start": "2026-12-15T00:00:00Z"
-    },
-    {
-      "bands": [],
-      "callsign": "4X7X",
-      "description": "The Israel Association of Radio Communication (IARC) operates 4X7X from the Church of the Multiplication at Tabgha, Israel, for the Christmas period, one of three IARC church/monastery stations on the air in December. The announcement gives dates only (no times, bands, or modes specified), so start and end are shown as full UTC days.",
-      "end": "2026-12-20T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [],
-      "name": "Church of the Multiplication, Tabgha — Christmas Special Event",
-      "qsl": "QSL via 4X6ZM.",
-      "source": "https://dxqsl.com/dx-news/4x7x-church-of-the-multiplication-tabgha/",
-      "start": "2026-12-18T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m"
-      ],
-      "callsign": "W4A",
-      "description": "Memorial special event honoring Edwin Howard Armstrong, inventor of FM radio and the superheterodyne receiver, operated by Bradley Anbro, N9EN, from Bluff City, TN. CW only, on the listed frequencies.",
-      "end": "2026-12-20T23:59:59Z",
-      "frequencies": [
-        "3.530",
-        "7.030",
-        "14.030",
-        "21.030"
-      ],
-      "listed": "2026-12-14",
-      "modes": [
-        "CW"
-      ],
-      "name": "Edwin Howard Armstrong Memorial",
-      "qsl": "QSL via Bradley Anbro, N9EN, Bluff City, TN (full address in the ARRL listing).",
-      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-      "start": "2026-12-18T00:00:00Z"
     },
     {
       "callsign": "EG26XMAS",
