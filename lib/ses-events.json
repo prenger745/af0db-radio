@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "events": [
     {
       "bands": [
@@ -297,29 +297,8 @@
       "start": "2026-12-14T00:00:00Z"
     },
     {
-      "bands": [
-        "40m",
-        "20m"
-      ],
-      "callsign": "W9VT",
-      "description": "Tri-Town Radio Amateur Club of Homewood, IL celebrates its 95th anniversary (founded December 18, 1931). Listed frequencies are 7.240 and 14.240 MHz; the club notes it may also appear on other frequencies.",
-      "end": "2026-12-21T23:59:59Z",
-      "frequencies": [
-        "7.240",
-        "14.240"
-      ],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "95th Anniversary of Tri-Town Radio Amateur Club",
-      "qsl": "Certificate via Tricia Jaggard, N9WDG, Homewood, IL (full address in the ARRL listing).",
-      "source": "https://www.arrl.org/special_events/search/page:1/model:Event",
-      "start": "2026-12-15T00:00:00Z"
-    },
-    {
       "callsign": "EG26XMAS",
-      "name": "Christmas Special Event — URE Valencia",
+      "name": "Christmas Special Event \u2014 URE Valencia",
       "start": "2026-12-20T00:00:00Z",
       "end": "2026-12-30T23:59:59Z",
       "bands": [],
@@ -362,7 +341,7 @@
       "frequencies": [],
       "listed": "2026-12-14",
       "modes": [],
-      "name": "ARRL America 250 — W1AW Portable (Kansas)",
+      "name": "ARRL America 250 \u2014 W1AW Portable (Kansas)",
       "qsl": "QSL via LoTW only.",
       "source": "https://www.arrl.org/special-event-stations",
       "start": "2026-12-23T00:00:00Z"
@@ -441,7 +420,7 @@
         "14.235",
         "14.090"
       ],
-      "description": "Washington's Conference on Horseback in Kingston 250th — W2K, Kingston, NJ, David Sarnoff Radio Club. On air Sun, Jan 3, 2027, 0000Z-2359Z. This event marks the end of the 1776/1777 Ten Crucial Days. The ARRL listing gives frequencies 14.235 and 14.090 (the second listed as JTTY in the listing).",
+      "description": "Washington's Conference on Horseback in Kingston 250th \u2014 W2K, Kingston, NJ, David Sarnoff Radio Club. On air Sun, Jan 3, 2027, 0000Z-2359Z. This event marks the end of the 1776/1777 Ten Crucial Days. The ARRL listing gives frequencies 14.235 and 14.090 (the second listed as JTTY in the listing).",
       "qsl": "QSL via W2K c/o Dieterich, PO Box 597, Kingston, NJ 08528.",
       "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
       "listed": "2026-12-14"
@@ -466,7 +445,7 @@
         "14.260",
         "21.360"
       ],
-      "description": "Remembering W0JH Father Metcalf — W0JH, Stillwater, MN, Stillwater Amateur Radio Association (SARA). On air Fri, Jan 8 to Sun, Jan 10, 2027, 1600Z-2200Z. The event pays tribute to the original W0JH, Father George Metcalf, WWII chaplain for General Patton who drafted the famous Weather Prayer during the Battle of the Bulge.",
+      "description": "Remembering W0JH Father Metcalf \u2014 W0JH, Stillwater, MN, Stillwater Amateur Radio Association (SARA). On air Fri, Jan 8 to Sun, Jan 10, 2027, 1600Z-2200Z. The event pays tribute to the original W0JH, Father George Metcalf, WWII chaplain for General Patton who drafted the famous Weather Prayer during the Battle of the Bulge.",
       "qsl": "Certificate via Shel Mann, N0DRX, 1618 Pine St W, Stillwater, MN 55082. Per the listing, QSL certificates are requested and received only via email: send QSO contact info to W0JHrequest@gmail.com.",
       "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
       "listed": "2026-12-14"
@@ -487,7 +466,7 @@
         "14.074",
         "28.074"
       ],
-      "description": "Gray Whale Watch Festival — K6W, San Diego, CA, Wildlife Signals Society. On air Sat, Jan 9 to Sun, Jan 10, 2027; the ARRL listing gives 1600Z-2300Z. HF frequencies listed are 14.074 and 28.074 (FT8); the listing also includes 146.52 (2m), which is outside this HF feed's scope.",
+      "description": "Gray Whale Watch Festival \u2014 K6W, San Diego, CA, Wildlife Signals Society. On air Sat, Jan 9 to Sun, Jan 10, 2027; the ARRL listing gives 1600Z-2300Z. HF frequencies listed are 14.074 and 28.074 (FT8); the listing also includes 146.52 (2m), which is outside this HF feed's scope.",
       "qsl": "QSL via K6W Whale Migration Festival SES, c/o Gregory Chapelle, WA6YLR, 13309 Trailhead Place, San Diego, CA 92129.",
       "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
       "listed": "2026-12-14"
@@ -510,7 +489,7 @@
         "14.250",
         "28.490"
       ],
-      "description": "MRAC 110th Anniversary — W9RH/110, Milwaukee, WI, Milwaukee Radio Amateurs' Club. On air Sat, Jan 9, 2027, 1600Z-2200Z. The club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area.",
+      "description": "MRAC 110th Anniversary \u2014 W9RH/110, Milwaukee, WI, Milwaukee Radio Amateurs' Club. On air Sat, Jan 9, 2027, 1600Z-2200Z. The club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area.",
       "qsl": "Certificate via Milwaukee Radio Amateurs' Club, P.O. Box 26938, Milwaukee, WI 53226. Per the listing, all QSOs will be sent a commemorative certificate if requested by email.",
       "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
       "listed": "2026-12-14"
@@ -531,7 +510,7 @@
         "14.245",
         "14.247"
       ],
-      "description": "336th Anniversary of Tumacacori Mission — WE7GV, Sahuarita, AZ, Green Valley Amateur Radio Club. On air Sun, Jan 10, 2027, 1700Z-2100Z.",
+      "description": "336th Anniversary of Tumacacori Mission \u2014 WE7GV, Sahuarita, AZ, Green Valley Amateur Radio Club. On air Sun, Jan 10, 2027, 1700Z-2100Z.",
       "qsl": "Certificate & QSL via Tom Lang, 1085 W. El Toro Rd., Sahuarita, AZ 85629.",
       "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
       "listed": "2026-12-14"
