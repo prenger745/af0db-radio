@@ -1,508 +1,531 @@
 {
-  "events": [
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "GB12XMAS",
-      "description": "UK bonus station (G6AD) for the annual 12 Days of Christmas special event, SSB on 80-10m per the RSGB listing. The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas (Bonus Station)",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "K2L",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "K2P",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "VA2XMS",
-      "description": "Canadian bonus station (VE2GT) for the annual 12 Days of Christmas special event. The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas (Bonus Station)",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2C",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2D",
-      "description": "The 'Drummers' station (day 12) of the annual 12 Days of Christmas special event: twelve US stations sign for the twelve days of the song, plus bonus stations VA2XMS (Canada) and GB12XMAS (UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2F",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2G",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2L",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2M",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2P",
-      "description": "The 'Partridge' station (day 1) of the annual 12 Days of Christmas special event: twelve US stations sign for the twelve days of the song, plus bonus stations VA2XMS (Canada) and GB12XMAS (UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2R",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2S",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "W2T",
-      "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-25T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "12 Days of Christmas",
-      "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-14T00:00:00Z"
-    },
-    {
-      "bands": [],
-      "callsign": "EG26XMAS",
-      "description": "Members of URE Valencia (EA5URV) are active as EG26XMAS from Spain for Christmas, Dec 20-30, 2026 (DXZone calendar; dxqsl lists the run through Dec 31). The announcement gives dates only (no bands or modes specified), so start and end are shown as full UTC days. A Christmas-themed award is offered, with eQSLs available online.",
-      "end": "2026-12-30T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-20",
-      "modes": [],
-      "name": "Christmas Special Event \u2014 URE Valencia",
-      "qsl": "Christmas-themed award and eQSLs available online (per dxqsl).",
-      "source": "https://www.dxzone.com/events/?view=today&wk=30",
-      "start": "2026-12-20T00:00:00Z"
-    },
-    {
-      "bands": [],
-      "callsign": "W1AW/0KS",
-      "description": "W1AW portable operation from Kansas (W1AW/0KS) as part of ARRL's America 250 celebration, in which W1AW signs portable from each state during 2026. The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-31T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [],
-      "name": "ARRL America 250 \u2014 W1AW Portable (Kansas)",
-      "qsl": "QSL via LoTW only.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-23T00:00:00Z"
-    },
-    {
-      "bands": [
-        "20m"
-      ],
-      "callsign": "WE7GV",
-      "description": "Green Valley Amateur Radio Club (Sahuarita, AZ) annual Christmas special event on 20m SSB, on 14.242, 14.245, and 14.247 MHz.",
-      "end": "2026-12-27T21:00:00Z",
-      "frequencies": [
-        "14.242",
-        "14.245",
-        "14.247"
-      ],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "Green Valley Amateur Radio Club Christmas Event",
-      "qsl": "Certificate & QSL via Tom Lang, Sahuarita, AZ (full address in the ARRL listing).",
-      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-      "start": "2026-12-27T17:00:00Z"
-    },
-    {
-      "bands": [
-        "160m",
-        "80m",
-        "40m",
-        "30m",
-        "20m",
-        "15m",
-        "10m"
-      ],
-      "callsign": "CS27Y",
-      "description": "Members of the Portuguese amateur radio association Rede dos Emissores Portugueses (REP, CT1REP) ring in the New Year as CS27Y, Jan 1-7, 2027. Activity is planned on 160m, 80m, 40m, 30m, 20m, 15m and 10m in CW, SSB and FM, plus digital modes, VHF/UHF and satellites. Contacts count toward the REP Happy New Year 2027 certificate (at least 5 points; online log and certificate via RadioAwards.Club). The announcement gives dates only for the run, so start and end are shown as full UTC days.",
-      "end": "2027-01-07T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-20",
-      "modes": [
-        "CW",
-        "SSB",
-        "FM"
-      ],
-      "name": "REP Happy New Year 2027",
-      "qsl": "",
-      "source": "https://www.dxzone.com/events/news/?k=new",
-      "start": "2027-01-01T00:00:00Z"
-    },
-    {
-      "bands": [],
-      "callsign": "CR50NH",
-      "description": "Luis, CT4NH, of Portugal is active as CR50NH throughout January 2027, marking five decades (50 years) in amateur radio. The announcement does not list bands or modes, and gives dates only, so start and end are shown as full UTC days.",
-      "end": "2027-01-31T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-20",
-      "modes": [],
-      "name": "CT4NH 50 Years in Amateur Radio",
-      "qsl": "QSL via LoTW or via home call CT4NH.",
-      "source": "https://www.dxzone.com/events/news/?k=new",
-      "start": "2027-01-01T00:00:00Z"
-    },
-    {
-      "bands": [
-        "20m"
-      ],
-      "callsign": "W2K",
-      "description": "Washington's Conference on Horseback in Kingston 250th \u2014 W2K, Kingston, NJ, David Sarnoff Radio Club. On air Sun, Jan 3, 2027, 0000Z-2359Z. This event marks the end of the 1776/1777 Ten Crucial Days. The ARRL listing gives frequencies 14.235 and 14.090 (the second listed as JTTY in the listing).",
-      "end": "2027-01-03T23:59:59Z",
-      "frequencies": [
-        "14.235",
-        "14.090"
-      ],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "Washington's Conference on Horseback in Kingston 250th",
-      "qsl": "QSL via W2K c/o Dieterich, PO Box 597, Kingston, NJ 08528.",
-      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-      "start": "2027-01-03T00:00:00Z"
-    },
-    {
-      "bands": [
-        "80m",
-        "40m",
-        "20m",
-        "15m"
-      ],
-      "callsign": "W0JH",
-      "description": "Remembering W0JH Father Metcalf \u2014 W0JH, Stillwater, MN, Stillwater Amateur Radio Association (SARA). On air Fri, Jan 8 to Sun, Jan 10, 2027, 1600Z-2200Z. The event pays tribute to the original W0JH, Father George Metcalf, WWII chaplain for General Patton who drafted the famous Weather Prayer during the Battle of the Bulge.",
-      "end": "2027-01-10T22:00:00Z",
-      "frequencies": [
-        "3.860",
-        "7.260",
-        "14.260",
-        "21.360"
-      ],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "Remembering W0JH Father Metcalf",
-      "qsl": "Certificate via Shel Mann, N0DRX, 1618 Pine St W, Stillwater, MN 55082. Per the listing, QSL certificates are requested and received only via email: send QSO contact info to W0JHrequest@gmail.com.",
-      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-      "start": "2027-01-08T16:00:00Z"
-    },
-    {
-      "bands": [
-        "20m",
-        "10m"
-      ],
-      "callsign": "K6W",
-      "description": "Gray Whale Watch Festival \u2014 K6W, San Diego, CA, Wildlife Signals Society. On air Sat, Jan 9 to Sun, Jan 10, 2027; the ARRL listing gives 1600Z-2300Z. HF frequencies listed are 14.074 and 28.074 (FT8); the listing also includes 146.52 (2m), which is outside this HF feed's scope.",
-      "end": "2027-01-10T23:00:00Z",
-      "frequencies": [
-        "14.074",
-        "28.074"
-      ],
-      "listed": "2026-12-14",
-      "modes": [
-        "FT8"
-      ],
-      "name": "Gray Whale Watch Festival",
-      "qsl": "QSL via K6W Whale Migration Festival SES, c/o Gregory Chapelle, WA6YLR, 13309 Trailhead Place, San Diego, CA 92129.",
-      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-      "start": "2027-01-09T16:00:00Z"
-    },
-    {
-      "bands": [
-        "40m",
-        "20m",
-        "10m"
-      ],
-      "callsign": "W9RH/110",
-      "description": "MRAC 110th Anniversary \u2014 W9RH/110, Milwaukee, WI, Milwaukee Radio Amateurs' Club. On air Sat, Jan 9, 2027, 1600Z-2200Z. The club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area.",
-      "end": "2027-01-09T22:00:00Z",
-      "frequencies": [
-        "7.250",
-        "14.250",
-        "28.490"
-      ],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "MRAC 110th Anniversary",
-      "qsl": "Certificate via Milwaukee Radio Amateurs' Club, P.O. Box 26938, Milwaukee, WI 53226. Per the listing, all QSOs will be sent a commemorative certificate if requested by email.",
-      "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
-      "start": "2027-01-09T16:00:00Z"
-    },
-    {
-      "bands": [
-        "20m"
-      ],
-      "callsign": "WE7GV",
-      "description": "336th Anniversary of Tumacacori Mission \u2014 WE7GV, Sahuarita, AZ, Green Valley Amateur Radio Club. On air Sun, Jan 10, 2027, 1700Z-2100Z.",
-      "end": "2027-01-10T21:00:00Z",
-      "frequencies": [
-        "14.242",
-        "14.245",
-        "14.247"
-      ],
-      "listed": "2026-12-14",
-      "modes": [
-        "SSB"
-      ],
-      "name": "336th Anniversary of Tumacacori Mission",
-      "qsl": "Certificate & QSL via Tom Lang, 1085 W. El Toro Rd., Sahuarita, AZ 85629.",
-      "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
-      "start": "2027-01-10T17:00:00Z"
-    },
-    {
-      "bands": [],
-      "callsign": "K3S",
-      "description": "NS Savannah ARC (Baltimore, MD) commemorating radio operator Jack Binns, whose CQD distress call from RMS Republic in January 1909 helped save some 1,800 lives. The ARRL listing gives times 1400Z-2200Z and a truncated frequency entry ('7.'), with no bands or modes published, so none are shown. Note: ARRL carries a second, duplicate listing for Sat Jan 23 only, 1400Z-2200Z, with the same details.",
-      "end": "2027-01-24T22:00:00Z",
-      "frequencies": [],
-      "listed": "2026-12-23",
-      "modes": [],
-      "name": "R/O Jack Binns CQD SOS",
-      "qsl": "QSL. Ulis Fleming, 980 Patuxent Road, Odenton, MD 21113.",
-      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-      "start": "2027-01-22T14:00:00Z"
-    }
-  ],
-  "updated": "2026-12-23",
-  "version": 1
+ "events": [
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "GB12XMAS",
+   "description": "UK bonus station (G6AD) for the annual 12 Days of Christmas special event, SSB on 80-10m per the RSGB listing. The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas (Bonus Station)",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "K2L",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "K2P",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "VA2XMS",
+   "description": "Canadian bonus station (VE2GT) for the annual 12 Days of Christmas special event. The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas (Bonus Station)",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2C",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2D",
+   "description": "The 'Drummers' station (day 12) of the annual 12 Days of Christmas special event: twelve US stations sign for the twelve days of the song, plus bonus stations VA2XMS (Canada) and GB12XMAS (UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2F",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2G",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2L",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2M",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2P",
+   "description": "The 'Partridge' station (day 1) of the annual 12 Days of Christmas special event: twelve US stations sign for the twelve days of the song, plus bonus stations VA2XMS (Canada) and GB12XMAS (UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2R",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2S",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "W2T",
+   "description": "One of the twelve US stations of the annual 12 Days of Christmas special event (twelve stations sign for the twelve days of the song, plus bonus stations VA2XMS in Canada and GB12XMAS in the UK). The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-25T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "12 Days of Christmas",
+   "qsl": "Certificates: any 1 station = basic certificate, all 12 = Clean Sweep, +1 bonus station = Clean Sweep Plus, +both bonus stations = Super Sweep (see the event pages on QRZ/DXQSL). Logs to LoTW.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-14T00:00:00Z"
+  },
+  {
+   "bands": [],
+   "callsign": "EG26XMAS",
+   "description": "Members of URE Valencia (EA5URV) are active as EG26XMAS from Spain for Christmas, Dec 20-30, 2026 (DXZone calendar; dxqsl lists the run through Dec 31). The announcement gives dates only (no bands or modes specified), so start and end are shown as full UTC days. A Christmas-themed award is offered, with eQSLs available online.",
+   "end": "2026-12-30T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-20",
+   "modes": [],
+   "name": "Christmas Special Event — URE Valencia",
+   "qsl": "Christmas-themed award and eQSLs available online (per dxqsl).",
+   "source": "https://www.dxzone.com/events/?view=today&wk=30",
+   "start": "2026-12-20T00:00:00Z"
+  },
+  {
+   "bands": [],
+   "callsign": "W1AW/0KS",
+   "description": "W1AW portable operation from Kansas (W1AW/0KS) as part of ARRL's America 250 celebration, in which W1AW signs portable from each state during 2026. The listing gives dates only, so start and end are shown as full UTC days.",
+   "end": "2026-12-31T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-14",
+   "modes": [],
+   "name": "ARRL America 250 — W1AW Portable (Kansas)",
+   "qsl": "QSL via LoTW only.",
+   "source": "https://www.arrl.org/special-event-stations",
+   "start": "2026-12-23T00:00:00Z"
+  },
+  {
+   "bands": [
+    "20m"
+   ],
+   "callsign": "WE7GV",
+   "description": "Green Valley Amateur Radio Club (Sahuarita, AZ) annual Christmas special event on 20m SSB, on 14.242, 14.245, and 14.247 MHz.",
+   "end": "2026-12-27T21:00:00Z",
+   "frequencies": [
+    "14.242",
+    "14.245",
+    "14.247"
+   ],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "Green Valley Amateur Radio Club Christmas Event",
+   "qsl": "Certificate & QSL via Tom Lang, Sahuarita, AZ (full address in the ARRL listing).",
+   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+   "start": "2026-12-27T17:00:00Z"
+  },
+  {
+   "bands": [],
+   "callsign": "CR50NH",
+   "description": "Luis, CT4NH, of Portugal is active as CR50NH throughout January 2027, marking five decades (50 years) in amateur radio. The announcement does not list bands or modes, and gives dates only, so start and end are shown as full UTC days.",
+   "end": "2027-01-31T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-20",
+   "modes": [],
+   "name": "CT4NH 50 Years in Amateur Radio",
+   "qsl": "QSL via LoTW or via home call CT4NH.",
+   "source": "https://www.dxzone.com/events/news/?k=new",
+   "start": "2027-01-01T00:00:00Z"
+  },
+  {
+   "bands": [
+    "160m",
+    "80m",
+    "40m",
+    "30m",
+    "20m",
+    "15m",
+    "10m"
+   ],
+   "callsign": "CS27Y",
+   "description": "Members of the Portuguese amateur radio association Rede dos Emissores Portugueses (REP, CT1REP) ring in the New Year as CS27Y, Jan 1-7, 2027. Activity is planned on 160m, 80m, 40m, 30m, 20m, 15m and 10m in CW, SSB and FM, plus digital modes, VHF/UHF and satellites. Contacts count toward the REP Happy New Year 2027 certificate (at least 5 points; online log and certificate via RadioAwards.Club). The announcement gives dates only for the run, so start and end are shown as full UTC days.",
+   "end": "2027-01-07T23:59:59Z",
+   "frequencies": [],
+   "listed": "2026-12-20",
+   "modes": [
+    "CW",
+    "SSB",
+    "FM"
+   ],
+   "name": "REP Happy New Year 2027",
+   "qsl": "",
+   "source": "https://www.dxzone.com/events/news/?k=new",
+   "start": "2027-01-01T00:00:00Z"
+  },
+  {
+   "bands": [
+    "20m"
+   ],
+   "callsign": "W2K",
+   "description": "Washington's Conference on Horseback in Kingston 250th — W2K, Kingston, NJ, David Sarnoff Radio Club. On air Sun, Jan 3, 2027, 0000Z-2359Z. This event marks the end of the 1776/1777 Ten Crucial Days. The ARRL listing gives frequencies 14.235 and 14.090 (the second listed as JTTY in the listing).",
+   "end": "2027-01-03T23:59:59Z",
+   "frequencies": [
+    "14.235",
+    "14.090"
+   ],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "Washington's Conference on Horseback in Kingston 250th",
+   "qsl": "QSL via W2K c/o Dieterich, PO Box 597, Kingston, NJ 08528.",
+   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+   "start": "2027-01-03T00:00:00Z"
+  },
+  {
+   "bands": [
+    "80m",
+    "40m",
+    "20m",
+    "15m"
+   ],
+   "callsign": "W0JH",
+   "description": "Remembering W0JH Father Metcalf — W0JH, Stillwater, MN, Stillwater Amateur Radio Association (SARA). On air Fri, Jan 8 to Sun, Jan 10, 2027, 1600Z-2200Z. The event pays tribute to the original W0JH, Father George Metcalf, WWII chaplain for General Patton who drafted the famous Weather Prayer during the Battle of the Bulge.",
+   "end": "2027-01-10T22:00:00Z",
+   "frequencies": [
+    "3.860",
+    "7.260",
+    "14.260",
+    "21.360"
+   ],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "Remembering W0JH Father Metcalf",
+   "qsl": "Certificate via Shel Mann, N0DRX, 1618 Pine St W, Stillwater, MN 55082. Per the listing, QSL certificates are requested and received only via email: send QSO contact info to W0JHrequest@gmail.com.",
+   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+   "start": "2027-01-08T16:00:00Z"
+  },
+  {
+   "bands": [
+    "20m",
+    "10m"
+   ],
+   "callsign": "K6W",
+   "description": "Gray Whale Watch Festival — K6W, San Diego, CA, Wildlife Signals Society. On air Sat, Jan 9 to Sun, Jan 10, 2027; the ARRL listing gives 1600Z-2300Z. HF frequencies listed are 14.074 and 28.074 (FT8); the listing also includes 146.52 (2m), which is outside this HF feed's scope.",
+   "end": "2027-01-10T23:00:00Z",
+   "frequencies": [
+    "14.074",
+    "28.074"
+   ],
+   "listed": "2026-12-14",
+   "modes": [
+    "FT8"
+   ],
+   "name": "Gray Whale Watch Festival",
+   "qsl": "QSL via K6W Whale Migration Festival SES, c/o Gregory Chapelle, WA6YLR, 13309 Trailhead Place, San Diego, CA 92129.",
+   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+   "start": "2027-01-09T16:00:00Z"
+  },
+  {
+   "bands": [
+    "40m",
+    "20m",
+    "10m"
+   ],
+   "callsign": "W9RH/110",
+   "description": "MRAC 110th Anniversary — W9RH/110, Milwaukee, WI, Milwaukee Radio Amateurs' Club. On air Sat, Jan 9, 2027, 1600Z-2200Z. The club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area.",
+   "end": "2027-01-09T22:00:00Z",
+   "frequencies": [
+    "7.250",
+    "14.250",
+    "28.490"
+   ],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "MRAC 110th Anniversary",
+   "qsl": "Certificate via Milwaukee Radio Amateurs' Club, P.O. Box 26938, Milwaukee, WI 53226. Per the listing, all QSOs will be sent a commemorative certificate if requested by email.",
+   "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
+   "start": "2027-01-09T16:00:00Z"
+  },
+  {
+   "bands": [
+    "20m"
+   ],
+   "callsign": "WE7GV",
+   "description": "336th Anniversary of Tumacacori Mission — WE7GV, Sahuarita, AZ, Green Valley Amateur Radio Club. On air Sun, Jan 10, 2027, 1700Z-2100Z.",
+   "end": "2027-01-10T21:00:00Z",
+   "frequencies": [
+    "14.242",
+    "14.245",
+    "14.247"
+   ],
+   "listed": "2026-12-14",
+   "modes": [
+    "SSB"
+   ],
+   "name": "336th Anniversary of Tumacacori Mission",
+   "qsl": "Certificate & QSL via Tom Lang, 1085 W. El Toro Rd., Sahuarita, AZ 85629.",
+   "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
+   "start": "2027-01-10T17:00:00Z"
+  },
+  {
+   "bands": [],
+   "callsign": "K3S",
+   "description": "NS Savannah ARC (Baltimore, MD) commemorating radio operator Jack Binns, whose CQD distress call from RMS Republic in January 1909 helped save some 1,800 lives. The ARRL listing gives times 1400Z-2200Z and a truncated frequency entry ('7.'), with no bands or modes published, so none are shown. Note: ARRL carries a second, duplicate listing for Sat Jan 23 only, 1400Z-2200Z, with the same details.",
+   "end": "2027-01-24T22:00:00Z",
+   "frequencies": [],
+   "listed": "2026-12-23",
+   "modes": [],
+   "name": "R/O Jack Binns CQD SOS",
+   "qsl": "QSL. Ulis Fleming, 980 Patuxent Road, Odenton, MD 21113.",
+   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+   "start": "2027-01-22T14:00:00Z"
+  },
+  {
+   "bands": [
+    "40m",
+    "20m",
+    "15m"
+   ],
+   "callsign": "AG6AU",
+   "description": "Discovery of Gold in California 179th Anniversary Special Event Station — AG6AU, Placerville, CA, CERA (El Dorado County ARC). On air Sat, Jan 23 to Mon, Jan 25, 2027, 1700Z-0000Z, commemorating the 1848 discovery of gold in California. The ARRL listing gives frequencies 7.248, 14.248 and 21.248 MHz; no mode is published, and those frequencies are in the SSB phone segments.",
+   "end": "2027-01-25T00:00:00Z",
+   "frequencies": [
+    "7.248",
+    "14.248",
+    "21.248"
+   ],
+   "listed": "2026-12-24",
+   "modes": [
+    "SSB"
+   ],
+   "name": "Discovery of Gold in California 179th Anniversary",
+   "qsl": "QSL. El Dorado County ARC, PO Box 451, Placerville, CA 95667.",
+   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+   "start": "2027-01-23T17:00:00Z"
+  }
+ ],
+ "updated": "2026-12-24",
+ "version": 1
 }
