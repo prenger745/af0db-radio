@@ -321,6 +321,19 @@
       "start": "2026-12-23T00:00:00Z"
     },
     {
+      "bands": [],
+      "callsign": "PX6W",
+      "description": "Renato, PY8WW, is active holiday-style as special event station PX6W from Boipeba Island, Brazil (IOTA SA-080, Bahia State Centre group), Dec 27-30, 2026. The announcement (DX-World via DXZone) does not list specific bands or modes, and operating times depend on the operator's availability and local conditions. Dates only are given, so start and end are shown as full UTC days.",
+      "end": "2026-12-30T23:59:59Z",
+      "frequencies": [],
+      "listed": "2026-12-25",
+      "modes": [],
+      "name": "Boipeba Island Special Event Station — Brazil",
+      "qsl": "QSL via Club Log OQRS.",
+      "source": "https://www.dxzone.com/events/dx-operation/px6w-brazil/",
+      "start": "2026-12-27T00:00:00Z"
+    },
+    {
       "bands": [
         "20m"
       ],
@@ -526,6 +539,6 @@
       "start": "2027-01-23T17:00:00Z"
     }
   ],
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "version": 1
 }
