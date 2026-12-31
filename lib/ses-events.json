@@ -1,411 +1,398 @@
 {
- "version": 1,
- "updated": "2026-12-30",
- "events": [
-  {
-   "bands": [],
-   "callsign": "EG26XMAS",
-   "description": "Members of URE Valencia (EA5URV) are active as EG26XMAS from Spain for Christmas, Dec 20-30, 2026 (DXZone calendar; dxqsl lists the run through Dec 31). The announcement gives dates only (no bands or modes specified), so start and end are shown as full UTC days. A Christmas-themed award is offered, with eQSLs available online.",
-   "end": "2026-12-30T23:59:59Z",
-   "frequencies": [],
-   "listed": "2026-12-20",
-   "modes": [],
-   "name": "Christmas Special Event — URE Valencia",
-   "qsl": "Christmas-themed award and eQSLs available online (per dxqsl).",
-   "source": "https://www.dxzone.com/events/?view=today&wk=30",
-   "start": "2026-12-20T00:00:00Z"
-  },
-  {
-   "bands": [],
-   "callsign": "W1AW/0KS",
-   "description": "W1AW portable operation from Kansas (W1AW/0KS) as part of ARRL's America 250 celebration, in which W1AW signs portable from each state during 2026. The listing gives dates only, so start and end are shown as full UTC days.",
-   "end": "2026-12-31T23:59:59Z",
-   "frequencies": [],
-   "listed": "2026-12-14",
-   "modes": [],
-   "name": "ARRL America 250 — W1AW Portable (Kansas)",
-   "qsl": "QSL via LoTW only.",
-   "source": "https://www.arrl.org/special-event-stations",
-   "start": "2026-12-23T00:00:00Z"
-  },
-  {
-   "bands": [],
-   "callsign": "PX6W",
-   "description": "Renato, PY8WW, is active holiday-style as special event station PX6W from Boipeba Island, Brazil (IOTA SA-080, Bahia State Centre group), Dec 27-30, 2026. The announcement (DX-World via DXZone) does not list specific bands or modes, and operating times depend on the operator's availability and local conditions. Dates only are given, so start and end are shown as full UTC days.",
-   "end": "2026-12-30T23:59:59Z",
-   "frequencies": [],
-   "listed": "2026-12-25",
-   "modes": [],
-   "name": "Boipeba Island Special Event Station — Brazil",
-   "qsl": "QSL via Club Log OQRS.",
-   "source": "https://www.dxzone.com/events/dx-operation/px6w-brazil/",
-   "start": "2026-12-27T00:00:00Z"
-  },
-  {
-   "callsign": "YR20EU",
-   "name": "Romania — 20 Years in the European Union",
-   "start": "2026-12-28T00:00:00Z",
-   "end": "2027-01-04T23:59:59Z",
-   "bands": [],
-   "modes": [],
-   "frequencies": [],
-   "description": "The Romanian Amateur Radio Federation (FRR) operates special event station YR20EU from 28 December 2026 to 4 January 2027, marking the 20th anniversary of Romania joining the European Union (1 January 2007). The announcement says activity will be on various bands and modes but does not specify them, and gives dates only, so start and end are shown as full UTC days. A commemorative anniversary award is available for download from the federation's website (hamradio.ro).",
-   "qsl": "",
-   "source": "https://dxqsl.com/dx-news/yr2oeu-romania-special-event/",
-   "listed": "2026-12-27"
-  },
-  {
-   "callsign": "9A270AA",
-   "name": "9A2AA — 70 Years on the Air",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-12-31T23:59:59Z",
-   "bands": [],
-   "modes": [],
-   "frequencies": [],
-   "description": "9A2AA is active as 9A270AA from Croatia throughout 2027, a special event celebrating 70 years on the air. Operating bands and modes have not been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "QSL via the home call (9A2AA).",
-   "source": "https://www.dxzone.com/events/news/?t=special_event",
-   "listed": "2026-12-27"
-  },
-  {
-   "bands": [],
-   "callsign": "CR50NH",
-   "description": "Luis, CT4NH, of Portugal is active as CR50NH throughout January 2027, marking five decades (50 years) in amateur radio. The announcement does not list bands or modes, and gives dates only, so start and end are shown as full UTC days.",
-   "end": "2027-01-31T23:59:59Z",
-   "frequencies": [],
-   "listed": "2026-12-20",
-   "modes": [],
-   "name": "CT4NH 50 Years in Amateur Radio",
-   "qsl": "QSL via LoTW or via home call CT4NH.",
-   "source": "https://www.dxzone.com/events/news/?k=new",
-   "start": "2027-01-01T00:00:00Z"
-  },
-  {
-   "bands": [
-    "160m",
-    "80m",
-    "40m",
-    "30m",
-    "20m",
-    "15m",
-    "10m"
-   ],
-   "callsign": "CS27Y",
-   "description": "Members of the Portuguese amateur radio association Rede dos Emissores Portugueses (REP, CT1REP) ring in the New Year as CS27Y, Jan 1-7, 2027. Activity is planned on 160m, 80m, 40m, 30m, 20m, 15m and 10m in CW, SSB and FM, plus digital modes, VHF/UHF and satellites. Contacts count toward the REP Happy New Year 2027 certificate (at least 5 points; online log and certificate via RadioAwards.Club). The announcement gives dates only for the run, so start and end are shown as full UTC days.",
-   "end": "2027-01-07T23:59:59Z",
-   "frequencies": [],
-   "listed": "2026-12-20",
-   "modes": [
-    "CW",
-    "SSB",
-    "FM"
-   ],
-   "name": "REP Happy New Year 2027",
-   "qsl": "",
-   "source": "https://www.dxzone.com/events/news/?k=new",
-   "start": "2027-01-01T00:00:00Z"
-  },
-  {
-   "callsign": "DL1250PB",
-   "name": "1250th Anniversary of Paderborn",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-12-31T23:59:59Z",
-   "bands": [],
-   "modes": [],
-   "frequencies": [],
-   "description": "DL1250PB is active from Germany throughout 2027 to celebrate the 1250th anniversary of Paderborn, organized by members of DARC Ortsverband Paderborn-Elsen. The listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "",
-   "source": "https://www.dxzone.com/events/news/?t=special_event",
-   "listed": "2026-12-27"
-  },
-  {
-   "callsign": "DL50MFR",
-   "name": "50th Anniversary of Marinefunkerrunde e.V.",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-12-31T23:59:59Z",
-   "bands": [],
-   "modes": [],
-   "frequencies": [],
-   "description": "DL50MFR is active from Germany throughout 2027 as a special event station celebrating the 50th anniversary of Marinefunkerrunde e.V. Bands and modes have not been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "",
-   "source": "https://www.dxzone.com/events/news/?t=special_event",
-   "listed": "2026-12-27"
-  },
-  {
-   "callsign": "GB2KW",
-   "name": "GB2KW — Scotland (January 2027)",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-01-30T23:59:59Z",
-   "bands": [],
-   "modes": [],
-   "frequencies": [],
-   "description": "GB2KW is active from Scotland from 1 to 30 January 2027. No bands or modes have been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "QSL via LoTW.",
-   "source": "https://www.dxzone.com/events/special-event/gb2kw-scotland/",
-   "listed": "2026-12-27"
-  },
-  {
-   "callsign": "GS5DXW",
-   "name": "20th Anniversary of DX-World",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-12-31T23:59:59Z",
-   "bands": [],
-   "modes": [],
-   "frequencies": [],
-   "description": "MM0NDX is active as special event station GS5DXW from Scotland throughout 2027, marking the 20th anniversary of the DX-World website. Information on specific bands and modes has not been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "",
-   "source": "https://www.dxzone.com/events/news/?t=special_event",
-   "listed": "2026-12-27"
-  },
-  {
-   "callsign": "II8ACN",
-   "name": "II8ACN — Italy (January 2027)",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-01-31T23:59:59Z",
-   "bands": [
-    "160m",
-    "80m",
-    "40m",
-    "30m",
-    "20m",
-    "15m",
-    "10m"
-   ],
-   "modes": [],
-   "frequencies": [],
-   "description": "Special event station II8ACN is active from Italy from 1 to 31 January 2027. Activity is planned on 160m, 80m, 40m, 30m, 20m, 15m and 10m across all modes. The listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "QSL via I8KCI, direct or through the bureau.",
-   "source": "https://www.dxzone.com/events/news/?t=special_event",
-   "listed": "2026-12-27"
-  },
-  {
-   "callsign": "II8FTDM",
-   "name": "II8FTDM — Italy (FT8 / digital)",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-04-01T23:59:59Z",
-   "bands": [],
-   "modes": [
-    "FT8"
-   ],
-   "frequencies": [],
-   "description": "Special event station II8FTDM is active from Italy from 1 January to 1 April 2027. Activity is planned on FT8 and other digital modes, with no bands announced. The listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "QSL via LoTW, eQSL, Club Log OQRS, or direct to IK8YFU.",
-   "source": "https://www.dxzone.com/events/news/?t=special_event",
-   "listed": "2026-12-27"
-  },
-  {
-   "callsign": "ON50LIR",
-   "name": "50th Anniversary of the UBA Lier Section",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-02-28T23:59:59Z",
-   "bands": [],
-   "modes": [],
-   "frequencies": [],
-   "description": "ON50LIR is active as a special event station from Belgium from 1 January to 28 February 2027 to celebrate the 50th anniversary of the UBA Lier Section. Club members will operate across various bands and modes (not specified). The listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "",
-   "source": "https://www.dxzone.com/events/news/?t=special_event",
-   "listed": "2026-12-27"
-  },
-  {
-   "callsign": "YL27CC",
-   "name": "Liepaja — European Capital of Culture 2027",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-12-31T23:59:59Z",
-   "bands": [],
-   "modes": [],
-   "frequencies": [],
-   "description": "Latvian radio amateurs are active as YL27CC throughout 2027, honouring Liepaja, one of the European Capitals of Culture for 2027. No bands or modes have been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "QSL via LoTW, Club Log OQRS and eQSL; paper cards will not be issued.",
-   "source": "https://www.dxzone.com/events/news/?t=special_event",
-   "listed": "2026-12-27"
-  },
-  {
-   "callsign": "YL2027L",
-   "name": "Liepāja — European Capital of Culture 2027",
-   "start": "2027-01-01T00:00:00Z",
-   "end": "2027-12-31T23:59:59Z",
-   "bands": [
-    "160m",
-    "80m",
-    "40m",
-    "30m",
-    "20m",
-    "17m",
-    "15m",
-    "12m",
-    "10m",
-    "6m",
-    "2m"
-   ],
-   "modes": [
-    "CW",
-    "SSB",
-    "FT8"
-   ],
-   "frequencies": [],
-   "description": "YL2027L is active from Latvia throughout 2027, celebrating Liepāja as a European Capital of Culture. Announced 28 December 2026 by the Latvian Amateur Radio League (initiative of Udo Berndt, YL3OM); a sister call to YL27CC for the same celebration. Activity is planned on bands from 160 metres to 2 metres in CW, SSB and FT8. An electronic award via HamLog is offered for confirmed QSOs on 3 (Bronze), 6 (Silver) or 12 (Gold) different UTC days. The listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "QSL via LoTW and eQSL; electronic award via HamLog.",
-   "source": "https://lral.lv/2026/12/yl27cc-un-yl2027l-liepaja-eiropas-kulturas-galvaspilseta-2027/?lang=en",
-   "listed": "2026-12-30"
-  },
-  {
-   "bands": [
-    "20m"
-   ],
-   "callsign": "W2K",
-   "description": "Washington's Conference on Horseback in Kingston 250th — W2K, Kingston, NJ, David Sarnoff Radio Club. On air Sun, Jan 3, 2027, 0000Z-2359Z. This event marks the end of the 1776/1777 Ten Crucial Days. The ARRL listing gives frequencies 14.235 and 14.090 (the second listed as JTTY in the listing).",
-   "end": "2027-01-03T23:59:59Z",
-   "frequencies": [
-    "14.235",
-    "14.090"
-   ],
-   "listed": "2026-12-14",
-   "modes": [
-    "SSB"
-   ],
-   "name": "Washington's Conference on Horseback in Kingston 250th",
-   "qsl": "QSL via W2K c/o Dieterich, PO Box 597, Kingston, NJ 08528.",
-   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-   "start": "2027-01-03T00:00:00Z"
-  },
-  {
-   "bands": [
-    "80m",
-    "40m",
-    "20m",
-    "15m"
-   ],
-   "callsign": "W0JH",
-   "description": "Remembering W0JH Father Metcalf — W0JH, Stillwater, MN, Stillwater Amateur Radio Association (SARA). On air Fri, Jan 8 to Sun, Jan 10, 2027, 1600Z-2200Z. The event pays tribute to the original W0JH, Father George Metcalf, WWII chaplain for General Patton who drafted the famous Weather Prayer during the Battle of the Bulge.",
-   "end": "2027-01-10T22:00:00Z",
-   "frequencies": [
-    "3.860",
-    "7.260",
-    "14.260",
-    "21.360"
-   ],
-   "listed": "2026-12-14",
-   "modes": [
-    "SSB"
-   ],
-   "name": "Remembering W0JH Father Metcalf",
-   "qsl": "Certificate via Shel Mann, N0DRX, 1618 Pine St W, Stillwater, MN 55082. Per the listing, QSL certificates are requested and received only via email: send QSO contact info to W0JHrequest@gmail.com.",
-   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-   "start": "2027-01-08T16:00:00Z"
-  },
-  {
-   "callsign": "GB8KW",
-   "name": "GB8KW — England (January 2027)",
-   "start": "2027-01-09T00:00:00Z",
-   "end": "2027-01-10T23:59:59Z",
-   "bands": [],
-   "modes": [],
-   "frequencies": [],
-   "description": "GB8KW is active from England from 9 to 10 January 2027. No bands or modes have been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
-   "qsl": "QSL via LoTW.",
-   "source": "https://www.dxzone.com/events/special-event/gb8kw-england/",
-   "listed": "2026-12-27"
-  },
-  {
-   "bands": [
-    "20m",
-    "10m"
-   ],
-   "callsign": "K6W",
-   "description": "Gray Whale Watch Festival — K6W, San Diego, CA, Wildlife Signals Society. On air Sat, Jan 9 to Sun, Jan 10, 2027; the ARRL listing gives 1600Z-2300Z. HF frequencies listed are 14.074 and 28.074 (FT8); the listing also includes 146.52 (2m), which is outside this HF feed's scope.",
-   "end": "2027-01-10T23:00:00Z",
-   "frequencies": [
-    "14.074",
-    "28.074"
-   ],
-   "listed": "2026-12-14",
-   "modes": [
-    "FT8"
-   ],
-   "name": "Gray Whale Watch Festival",
-   "qsl": "QSL via K6W Whale Migration Festival SES, c/o Gregory Chapelle, WA6YLR, 13309 Trailhead Place, San Diego, CA 92129.",
-   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-   "start": "2027-01-09T16:00:00Z"
-  },
-  {
-   "bands": [
-    "40m",
-    "20m",
-    "10m"
-   ],
-   "callsign": "W9RH/110",
-   "description": "MRAC 110th Anniversary — W9RH/110, Milwaukee, WI, Milwaukee Radio Amateurs' Club. On air Sat, Jan 9, 2027, 1600Z-2200Z. The club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area.",
-   "end": "2027-01-09T22:00:00Z",
-   "frequencies": [
-    "7.250",
-    "14.250",
-    "28.490"
-   ],
-   "listed": "2026-12-14",
-   "modes": [
-    "SSB"
-   ],
-   "name": "MRAC 110th Anniversary",
-   "qsl": "Certificate via Milwaukee Radio Amateurs' Club, P.O. Box 26938, Milwaukee, WI 53226. Per the listing, all QSOs will be sent a commemorative certificate if requested by email.",
-   "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
-   "start": "2027-01-09T16:00:00Z"
-  },
-  {
-   "bands": [
-    "20m"
-   ],
-   "callsign": "WE7GV",
-   "description": "336th Anniversary of Tumacacori Mission — WE7GV, Sahuarita, AZ, Green Valley Amateur Radio Club. On air Sun, Jan 10, 2027, 1700Z-2100Z.",
-   "end": "2027-01-10T21:00:00Z",
-   "frequencies": [
-    "14.242",
-    "14.245",
-    "14.247"
-   ],
-   "listed": "2026-12-14",
-   "modes": [
-    "SSB"
-   ],
-   "name": "336th Anniversary of Tumacacori Mission",
-   "qsl": "Certificate & QSL via Tom Lang, 1085 W. El Toro Rd., Sahuarita, AZ 85629.",
-   "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
-   "start": "2027-01-10T17:00:00Z"
-  },
-  {
-   "bands": [],
-   "callsign": "K3S",
-   "description": "NS Savannah ARC (Baltimore, MD) commemorating radio operator Jack Binns, whose CQD distress call from RMS Republic in January 1909 helped save some 1,800 lives. The ARRL listing gives times 1400Z-2200Z and a truncated frequency entry ('7.'), with no bands or modes published, so none are shown. Note: ARRL carries a second, duplicate listing for Sat Jan 23 only, 1400Z-2200Z, with the same details.",
-   "end": "2027-01-24T22:00:00Z",
-   "frequencies": [],
-   "listed": "2026-12-23",
-   "modes": [],
-   "name": "R/O Jack Binns CQD SOS",
-   "qsl": "QSL. Ulis Fleming, 980 Patuxent Road, Odenton, MD 21113.",
-   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-   "start": "2027-01-22T14:00:00Z"
-  },
-  {
-   "bands": [
-    "40m",
-    "20m",
-    "15m"
-   ],
-   "callsign": "AG6AU",
-   "description": "Discovery of Gold in California 179th Anniversary Special Event Station — AG6AU, Placerville, CA, CERA (El Dorado County ARC). On air Sat, Jan 23 to Mon, Jan 25, 2027, 1700Z-0000Z, commemorating the 1848 discovery of gold in California. The ARRL listing gives frequencies 7.248, 14.248 and 21.248 MHz; no mode is published, and those frequencies are in the SSB phone segments.",
-   "end": "2027-01-25T00:00:00Z",
-   "frequencies": [
-    "7.248",
-    "14.248",
-    "21.248"
-   ],
-   "listed": "2026-12-24",
-   "modes": [
-    "SSB"
-   ],
-   "name": "Discovery of Gold in California 179th Anniversary",
-   "qsl": "QSL. El Dorado County ARC, PO Box 451, Placerville, CA 95667.",
-   "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
-   "start": "2027-01-23T17:00:00Z"
-  }
- ]
+  "version": 1,
+  "updated": "2026-12-31",
+  "events": [
+    {
+      "bands": [],
+      "callsign": "W1AW/0KS",
+      "description": "W1AW portable operation from Kansas (W1AW/0KS) as part of ARRL's America 250 celebration, in which W1AW signs portable from each state during 2026. The listing gives dates only, so start and end are shown as full UTC days.",
+      "end": "2026-12-31T23:59:59Z",
+      "frequencies": [],
+      "listed": "2026-12-14",
+      "modes": [],
+      "name": "ARRL America 250 — W1AW Portable (Kansas)",
+      "qsl": "QSL via LoTW only.",
+      "source": "https://www.arrl.org/special-event-stations",
+      "start": "2026-12-23T00:00:00Z"
+    },
+    {
+      "callsign": "YR20EU",
+      "name": "Romania — 20 Years in the European Union",
+      "start": "2026-12-28T00:00:00Z",
+      "end": "2027-01-04T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "The Romanian Amateur Radio Federation (FRR) operates special event station YR20EU from 28 December 2026 to 4 January 2027, marking the 20th anniversary of Romania joining the European Union (1 January 2007). The announcement says activity will be on various bands and modes but does not specify them, and gives dates only, so start and end are shown as full UTC days. A commemorative anniversary award is available for download from the federation's website (hamradio.ro).",
+      "qsl": "",
+      "source": "https://dxqsl.com/dx-news/yr2oeu-romania-special-event/",
+      "listed": "2026-12-27"
+    },
+    {
+      "callsign": "9A270AA",
+      "name": "9A2AA — 70 Years on the Air",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-12-31T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "9A2AA is active as 9A270AA from Croatia throughout 2027, a special event celebrating 70 years on the air. Operating bands and modes have not been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "QSL via the home call (9A2AA).",
+      "source": "https://www.dxzone.com/events/news/?t=special_event",
+      "listed": "2026-12-27"
+    },
+    {
+      "bands": [],
+      "callsign": "CR50NH",
+      "description": "Luis, CT4NH, of Portugal is active as CR50NH throughout January 2027, marking five decades (50 years) in amateur radio. The announcement does not list bands or modes, and gives dates only, so start and end are shown as full UTC days.",
+      "end": "2027-01-31T23:59:59Z",
+      "frequencies": [],
+      "listed": "2026-12-20",
+      "modes": [],
+      "name": "CT4NH 50 Years in Amateur Radio",
+      "qsl": "QSL via LoTW or via home call CT4NH.",
+      "source": "https://www.dxzone.com/events/news/?k=new",
+      "start": "2027-01-01T00:00:00Z"
+    },
+    {
+      "bands": [
+        "160m",
+        "80m",
+        "40m",
+        "30m",
+        "20m",
+        "15m",
+        "10m"
+      ],
+      "callsign": "CS27Y",
+      "description": "Members of the Portuguese amateur radio association Rede dos Emissores Portugueses (REP, CT1REP) ring in the New Year as CS27Y, Jan 1-7, 2027. Activity is planned on 160m, 80m, 40m, 30m, 20m, 15m and 10m in CW, SSB and FM, plus digital modes, VHF/UHF and satellites. Contacts count toward the REP Happy New Year 2027 certificate (at least 5 points; online log and certificate via RadioAwards.Club). The announcement gives dates only for the run, so start and end are shown as full UTC days.",
+      "end": "2027-01-07T23:59:59Z",
+      "frequencies": [],
+      "listed": "2026-12-20",
+      "modes": [
+        "CW",
+        "SSB",
+        "FM"
+      ],
+      "name": "REP Happy New Year 2027",
+      "qsl": "",
+      "source": "https://www.dxzone.com/events/news/?k=new",
+      "start": "2027-01-01T00:00:00Z"
+    },
+    {
+      "callsign": "DL1250PB",
+      "name": "1250th Anniversary of Paderborn",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-12-31T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "DL1250PB is active from Germany throughout 2027 to celebrate the 1250th anniversary of Paderborn, organized by members of DARC Ortsverband Paderborn-Elsen. The listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "",
+      "source": "https://www.dxzone.com/events/news/?t=special_event",
+      "listed": "2026-12-27"
+    },
+    {
+      "callsign": "DL50MFR",
+      "name": "50th Anniversary of Marinefunkerrunde e.V.",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-12-31T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "DL50MFR is active from Germany throughout 2027 as a special event station celebrating the 50th anniversary of Marinefunkerrunde e.V. Bands and modes have not been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "",
+      "source": "https://www.dxzone.com/events/news/?t=special_event",
+      "listed": "2026-12-27"
+    },
+    {
+      "bands": [],
+      "callsign": "GB0DXQSL",
+      "description": "Special event station GB0DXQSL will be active from Glasgow, Scotland, on 1-28 January 2027 to mark the launch of DX QSL, a hub bringing together several amateur radio resources (https://dxqsl.com/). Bands and modes have not been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
+      "end": "2027-01-28T23:59:59Z",
+      "frequencies": [],
+      "listed": "2026-12-31",
+      "modes": [],
+      "name": "Launch of DX QSL",
+      "qsl": "",
+      "source": "https://www.dxzone.com/events/news/?t=special_event",
+      "start": "2027-01-01T00:00:00Z"
+    },
+    {
+      "callsign": "GB2KW",
+      "name": "GB2KW — Scotland (January 2027)",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-01-30T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "GB2KW is active from Scotland from 1 to 30 January 2027. No bands or modes have been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "QSL via LoTW.",
+      "source": "https://www.dxzone.com/events/special-event/gb2kw-scotland/",
+      "listed": "2026-12-27"
+    },
+    {
+      "callsign": "GS5DXW",
+      "name": "20th Anniversary of DX-World",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-12-31T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "MM0NDX is active as special event station GS5DXW from Scotland throughout 2027, marking the 20th anniversary of the DX-World website. Information on specific bands and modes has not been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "",
+      "source": "https://www.dxzone.com/events/news/?t=special_event",
+      "listed": "2026-12-27"
+    },
+    {
+      "callsign": "II8ACN",
+      "name": "II8ACN — Italy (January 2027)",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-01-31T23:59:59Z",
+      "bands": [
+        "160m",
+        "80m",
+        "40m",
+        "30m",
+        "20m",
+        "15m",
+        "10m"
+      ],
+      "modes": [],
+      "frequencies": [],
+      "description": "Special event station II8ACN is active from Italy from 1 to 31 January 2027. Activity is planned on 160m, 80m, 40m, 30m, 20m, 15m and 10m across all modes. The listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "QSL via I8KCI, direct or through the bureau.",
+      "source": "https://www.dxzone.com/events/news/?t=special_event",
+      "listed": "2026-12-27"
+    },
+    {
+      "callsign": "II8FTDM",
+      "name": "II8FTDM — Italy (FT8 / digital)",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-04-01T23:59:59Z",
+      "bands": [],
+      "modes": [
+        "FT8"
+      ],
+      "frequencies": [],
+      "description": "Special event station II8FTDM is active from Italy from 1 January to 1 April 2027. Activity is planned on FT8 and other digital modes, with no bands announced. The listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "QSL via LoTW, eQSL, Club Log OQRS, or direct to IK8YFU.",
+      "source": "https://www.dxzone.com/events/news/?t=special_event",
+      "listed": "2026-12-27"
+    },
+    {
+      "callsign": "ON50LIR",
+      "name": "50th Anniversary of the UBA Lier Section",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-02-28T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "ON50LIR is active as a special event station from Belgium from 1 January to 28 February 2027 to celebrate the 50th anniversary of the UBA Lier Section. Club members will operate across various bands and modes (not specified). The listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "",
+      "source": "https://www.dxzone.com/events/news/?t=special_event",
+      "listed": "2026-12-27"
+    },
+    {
+      "callsign": "YL2027L",
+      "name": "Liepāja — European Capital of Culture 2027",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-12-31T23:59:59Z",
+      "bands": [
+        "160m",
+        "80m",
+        "40m",
+        "30m",
+        "20m",
+        "17m",
+        "15m",
+        "12m",
+        "10m",
+        "6m",
+        "2m"
+      ],
+      "modes": [
+        "CW",
+        "SSB",
+        "FT8"
+      ],
+      "frequencies": [],
+      "description": "YL2027L is active from Latvia throughout 2027, celebrating Liepāja as a European Capital of Culture. Announced 28 December 2026 by the Latvian Amateur Radio League (initiative of Udo Berndt, YL3OM); a sister call to YL27CC for the same celebration. Activity is planned on bands from 160 metres to 2 metres in CW, SSB and FT8. An electronic award via HamLog is offered for confirmed QSOs on 3 (Bronze), 6 (Silver) or 12 (Gold) different UTC days. The listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "QSL via LoTW and eQSL; electronic award via HamLog.",
+      "source": "https://lral.lv/2026/12/yl27cc-un-yl2027l-liepaja-eiropas-kulturas-galvaspilseta-2027/?lang=en",
+      "listed": "2026-12-30"
+    },
+    {
+      "callsign": "YL27CC",
+      "name": "Liepaja — European Capital of Culture 2027",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-12-31T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "Latvian radio amateurs are active as YL27CC throughout 2027, honouring Liepaja, one of the European Capitals of Culture for 2027. No bands or modes have been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "QSL via LoTW, Club Log OQRS and eQSL; paper cards will not be issued.",
+      "source": "https://www.dxzone.com/events/news/?t=special_event",
+      "listed": "2026-12-27"
+    },
+    {
+      "bands": [
+        "20m"
+      ],
+      "callsign": "W2K",
+      "description": "Washington's Conference on Horseback in Kingston 250th — W2K, Kingston, NJ, David Sarnoff Radio Club. On air Sun, Jan 3, 2027, 0000Z-2359Z. This event marks the end of the 1776/1777 Ten Crucial Days. The ARRL listing gives frequencies 14.235 and 14.090 (the second listed as JTTY in the listing).",
+      "end": "2027-01-03T23:59:59Z",
+      "frequencies": [
+        "14.235",
+        "14.090"
+      ],
+      "listed": "2026-12-14",
+      "modes": [
+        "SSB"
+      ],
+      "name": "Washington's Conference on Horseback in Kingston 250th",
+      "qsl": "QSL via W2K c/o Dieterich, PO Box 597, Kingston, NJ 08528.",
+      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+      "start": "2027-01-03T00:00:00Z"
+    },
+    {
+      "bands": [
+        "80m",
+        "40m",
+        "20m",
+        "15m"
+      ],
+      "callsign": "W0JH",
+      "description": "Remembering W0JH Father Metcalf — W0JH, Stillwater, MN, Stillwater Amateur Radio Association (SARA). On air Fri, Jan 8 to Sun, Jan 10, 2027, 1600Z-2200Z. The event pays tribute to the original W0JH, Father George Metcalf, WWII chaplain for General Patton who drafted the famous Weather Prayer during the Battle of the Bulge.",
+      "end": "2027-01-10T22:00:00Z",
+      "frequencies": [
+        "3.860",
+        "7.260",
+        "14.260",
+        "21.360"
+      ],
+      "listed": "2026-12-14",
+      "modes": [
+        "SSB"
+      ],
+      "name": "Remembering W0JH Father Metcalf",
+      "qsl": "Certificate via Shel Mann, N0DRX, 1618 Pine St W, Stillwater, MN 55082. Per the listing, QSL certificates are requested and received only via email: send QSO contact info to W0JHrequest@gmail.com.",
+      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+      "start": "2027-01-08T16:00:00Z"
+    },
+    {
+      "callsign": "GB8KW",
+      "name": "GB8KW — England (January 2027)",
+      "start": "2027-01-09T00:00:00Z",
+      "end": "2027-01-10T23:59:59Z",
+      "bands": [],
+      "modes": [],
+      "frequencies": [],
+      "description": "GB8KW is active from England from 9 to 10 January 2027. No bands or modes have been announced, and the listing gives dates only, so start and end are shown as full UTC days.",
+      "qsl": "QSL via LoTW.",
+      "source": "https://www.dxzone.com/events/special-event/gb8kw-england/",
+      "listed": "2026-12-27"
+    },
+    {
+      "bands": [
+        "20m",
+        "10m"
+      ],
+      "callsign": "K6W",
+      "description": "Gray Whale Watch Festival — K6W, San Diego, CA, Wildlife Signals Society. On air Sat, Jan 9 to Sun, Jan 10, 2027; the ARRL listing gives 1600Z-2300Z. HF frequencies listed are 14.074 and 28.074 (FT8); the listing also includes 146.52 (2m), which is outside this HF feed's scope.",
+      "end": "2027-01-10T23:00:00Z",
+      "frequencies": [
+        "14.074",
+        "28.074"
+      ],
+      "listed": "2026-12-14",
+      "modes": [
+        "FT8"
+      ],
+      "name": "Gray Whale Watch Festival",
+      "qsl": "QSL via K6W Whale Migration Festival SES, c/o Gregory Chapelle, WA6YLR, 13309 Trailhead Place, San Diego, CA 92129.",
+      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+      "start": "2027-01-09T16:00:00Z"
+    },
+    {
+      "bands": [
+        "40m",
+        "20m",
+        "10m"
+      ],
+      "callsign": "W9RH/110",
+      "description": "MRAC 110th Anniversary — W9RH/110, Milwaukee, WI, Milwaukee Radio Amateurs' Club. On air Sat, Jan 9, 2027, 1600Z-2200Z. The club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area.",
+      "end": "2027-01-09T22:00:00Z",
+      "frequencies": [
+        "7.250",
+        "14.250",
+        "28.490"
+      ],
+      "listed": "2026-12-14",
+      "modes": [
+        "SSB"
+      ],
+      "name": "MRAC 110th Anniversary",
+      "qsl": "Certificate via Milwaukee Radio Amateurs' Club, P.O. Box 26938, Milwaukee, WI 53226. Per the listing, all QSOs will be sent a commemorative certificate if requested by email.",
+      "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
+      "start": "2027-01-09T16:00:00Z"
+    },
+    {
+      "bands": [
+        "20m"
+      ],
+      "callsign": "WE7GV",
+      "description": "336th Anniversary of Tumacacori Mission — WE7GV, Sahuarita, AZ, Green Valley Amateur Radio Club. On air Sun, Jan 10, 2027, 1700Z-2100Z.",
+      "end": "2027-01-10T21:00:00Z",
+      "frequencies": [
+        "14.242",
+        "14.245",
+        "14.247"
+      ],
+      "listed": "2026-12-14",
+      "modes": [
+        "SSB"
+      ],
+      "name": "336th Anniversary of Tumacacori Mission",
+      "qsl": "Certificate & QSL via Tom Lang, 1085 W. El Toro Rd., Sahuarita, AZ 85629.",
+      "source": "https://www.arrl.org/special_events/search/page:3/model:Event",
+      "start": "2027-01-10T17:00:00Z"
+    },
+    {
+      "bands": [],
+      "callsign": "K3S",
+      "description": "NS Savannah ARC (Baltimore, MD) commemorating radio operator Jack Binns, whose CQD distress call from RMS Republic in January 1909 helped save some 1,800 lives. The ARRL listing gives times 1400Z-2200Z and a truncated frequency entry ('7.'), with no bands or modes published, so none are shown. Note: ARRL carries a second, duplicate listing for Sat Jan 23 only, 1400Z-2200Z, with the same details.",
+      "end": "2027-01-24T22:00:00Z",
+      "frequencies": [],
+      "listed": "2026-12-23",
+      "modes": [],
+      "name": "R/O Jack Binns CQD SOS",
+      "qsl": "QSL. Ulis Fleming, 980 Patuxent Road, Odenton, MD 21113.",
+      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+      "start": "2027-01-22T14:00:00Z"
+    },
+    {
+      "bands": [
+        "40m",
+        "20m",
+        "15m"
+      ],
+      "callsign": "AG6AU",
+      "description": "Discovery of Gold in California 179th Anniversary Special Event Station — AG6AU, Placerville, CA, CERA (El Dorado County ARC). On air Sat, Jan 23 to Mon, Jan 25, 2027, 1700Z-0000Z, commemorating the 1848 discovery of gold in California. The ARRL listing gives frequencies 7.248, 14.248 and 21.248 MHz; no mode is published, and those frequencies are in the SSB phone segments.",
+      "end": "2027-01-25T00:00:00Z",
+      "frequencies": [
+        "7.248",
+        "14.248",
+        "21.248"
+      ],
+      "listed": "2026-12-24",
+      "modes": [
+        "SSB"
+      ],
+      "name": "Discovery of Gold in California 179th Anniversary",
+      "qsl": "QSL. El Dorado County ARC, PO Box 451, Placerville, CA 95667.",
+      "source": "https://www.arrl.org/special_events/search/page:2/model:Event",
+      "start": "2027-01-23T17:00:00Z"
+    }
+  ]
 }
