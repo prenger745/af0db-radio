@@ -17,6 +17,14 @@ export const metadata: Metadata = {
     title: "AF0DB Radio Dashboard",
     description: "Live amateur radio station dashboard for AF0DB — Ottawa, KS (EM28): real-time QRZ logbook, PSK Reporter spots, POTA activations, and solar/band conditions.",
   },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 }
 
 export default function RootLayout({
