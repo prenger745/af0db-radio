@@ -1,23 +1,10 @@
 {
   "version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "events": [
     {
-      "bands": [],
-      "callsign": "W1AW/0KS",
-      "description": "W1AW portable operation from Kansas (W1AW/0KS) as part of ARRL's America 250 celebration, in which W1AW signs portable from each state during 2026. The listing gives dates only, so start and end are shown as full UTC days.",
-      "end": "2026-12-31T23:59:59Z",
-      "frequencies": [],
-      "listed": "2026-12-14",
-      "modes": [],
-      "name": "ARRL America 250 — W1AW Portable (Kansas)",
-      "qsl": "QSL via LoTW only.",
-      "source": "https://www.arrl.org/special-event-stations",
-      "start": "2026-12-23T00:00:00Z"
-    },
-    {
       "callsign": "YR20EU",
-      "name": "Romania — 20 Years in the European Union",
+      "name": "Romania \u2014 20 Years in the European Union",
       "start": "2026-12-28T00:00:00Z",
       "end": "2027-01-04T23:59:59Z",
       "bands": [],
@@ -30,7 +17,7 @@
     },
     {
       "callsign": "9A270AA",
-      "name": "9A2AA — 70 Years on the Air",
+      "name": "9A2AA \u2014 70 Years on the Air",
       "start": "2027-01-01T00:00:00Z",
       "end": "2027-12-31T23:59:59Z",
       "bands": [],
@@ -120,7 +107,7 @@
     },
     {
       "callsign": "GB2KW",
-      "name": "GB2KW — Scotland (January 2027)",
+      "name": "GB2KW \u2014 Scotland (January 2027)",
       "start": "2027-01-01T00:00:00Z",
       "end": "2027-01-30T23:59:59Z",
       "bands": [],
@@ -146,7 +133,7 @@
     },
     {
       "callsign": "II8ACN",
-      "name": "II8ACN — Italy (January 2027)",
+      "name": "II8ACN \u2014 Italy (January 2027)",
       "start": "2027-01-01T00:00:00Z",
       "end": "2027-01-31T23:59:59Z",
       "bands": [
@@ -167,7 +154,7 @@
     },
     {
       "callsign": "II8FTDM",
-      "name": "II8FTDM — Italy (FT8 / digital)",
+      "name": "II8FTDM \u2014 Italy (FT8 / digital)",
       "start": "2027-01-01T00:00:00Z",
       "end": "2027-04-01T23:59:59Z",
       "bands": [],
@@ -195,7 +182,7 @@
     },
     {
       "callsign": "YL2027L",
-      "name": "Liepāja — European Capital of Culture 2027",
+      "name": "Liep\u0101ja \u2014 European Capital of Culture 2027",
       "start": "2027-01-01T00:00:00Z",
       "end": "2027-12-31T23:59:59Z",
       "bands": [
@@ -217,14 +204,14 @@
         "FT8"
       ],
       "frequencies": [],
-      "description": "YL2027L is active from Latvia throughout 2027, celebrating Liepāja as a European Capital of Culture. Announced 28 December 2026 by the Latvian Amateur Radio League (initiative of Udo Berndt, YL3OM); a sister call to YL27CC for the same celebration. Activity is planned on bands from 160 metres to 2 metres in CW, SSB and FT8. An electronic award via HamLog is offered for confirmed QSOs on 3 (Bronze), 6 (Silver) or 12 (Gold) different UTC days. The listing gives dates only, so start and end are shown as full UTC days.",
+      "description": "YL2027L is active from Latvia throughout 2027, celebrating Liep\u0101ja as a European Capital of Culture. Announced 28 December 2026 by the Latvian Amateur Radio League (initiative of Udo Berndt, YL3OM); a sister call to YL27CC for the same celebration. Activity is planned on bands from 160 metres to 2 metres in CW, SSB and FT8. An electronic award via HamLog is offered for confirmed QSOs on 3 (Bronze), 6 (Silver) or 12 (Gold) different UTC days. The listing gives dates only, so start and end are shown as full UTC days.",
       "qsl": "QSL via LoTW and eQSL; electronic award via HamLog.",
       "source": "https://lral.lv/2026/12/yl27cc-un-yl2027l-liepaja-eiropas-kulturas-galvaspilseta-2027/?lang=en",
       "listed": "2026-12-30"
     },
     {
       "callsign": "YL27CC",
-      "name": "Liepaja — European Capital of Culture 2027",
+      "name": "Liepaja \u2014 European Capital of Culture 2027",
       "start": "2027-01-01T00:00:00Z",
       "end": "2027-12-31T23:59:59Z",
       "bands": [],
@@ -240,7 +227,7 @@
         "20m"
       ],
       "callsign": "W2K",
-      "description": "Washington's Conference on Horseback in Kingston 250th — W2K, Kingston, NJ, David Sarnoff Radio Club. On air Sun, Jan 3, 2027, 0000Z-2359Z. This event marks the end of the 1776/1777 Ten Crucial Days. The ARRL listing gives frequencies 14.235 and 14.090 (the second listed as JTTY in the listing).",
+      "description": "Washington's Conference on Horseback in Kingston 250th \u2014 W2K, Kingston, NJ, David Sarnoff Radio Club. On air Sun, Jan 3, 2027, 0000Z-2359Z. This event marks the end of the 1776/1777 Ten Crucial Days. The ARRL listing gives frequencies 14.235 and 14.090 (the second listed as JTTY in the listing).",
       "end": "2027-01-03T23:59:59Z",
       "frequencies": [
         "14.235",
@@ -263,7 +250,7 @@
         "15m"
       ],
       "callsign": "W0JH",
-      "description": "Remembering W0JH Father Metcalf — W0JH, Stillwater, MN, Stillwater Amateur Radio Association (SARA). On air Fri, Jan 8 to Sun, Jan 10, 2027, 1600Z-2200Z. The event pays tribute to the original W0JH, Father George Metcalf, WWII chaplain for General Patton who drafted the famous Weather Prayer during the Battle of the Bulge.",
+      "description": "Remembering W0JH Father Metcalf \u2014 W0JH, Stillwater, MN, Stillwater Amateur Radio Association (SARA). On air Fri, Jan 8 to Sun, Jan 10, 2027, 1600Z-2200Z. The event pays tribute to the original W0JH, Father George Metcalf, WWII chaplain for General Patton who drafted the famous Weather Prayer during the Battle of the Bulge.",
       "end": "2027-01-10T22:00:00Z",
       "frequencies": [
         "3.860",
@@ -282,7 +269,7 @@
     },
     {
       "callsign": "GB8KW",
-      "name": "GB8KW — England (January 2027)",
+      "name": "GB8KW \u2014 England (January 2027)",
       "start": "2027-01-09T00:00:00Z",
       "end": "2027-01-10T23:59:59Z",
       "bands": [],
@@ -299,7 +286,7 @@
         "10m"
       ],
       "callsign": "K6W",
-      "description": "Gray Whale Watch Festival — K6W, San Diego, CA, Wildlife Signals Society. On air Sat, Jan 9 to Sun, Jan 10, 2027; the ARRL listing gives 1600Z-2300Z. HF frequencies listed are 14.074 and 28.074 (FT8); the listing also includes 146.52 (2m), which is outside this HF feed's scope.",
+      "description": "Gray Whale Watch Festival \u2014 K6W, San Diego, CA, Wildlife Signals Society. On air Sat, Jan 9 to Sun, Jan 10, 2027; the ARRL listing gives 1600Z-2300Z. HF frequencies listed are 14.074 and 28.074 (FT8); the listing also includes 146.52 (2m), which is outside this HF feed's scope.",
       "end": "2027-01-10T23:00:00Z",
       "frequencies": [
         "14.074",
@@ -321,7 +308,7 @@
         "10m"
       ],
       "callsign": "W9RH/110",
-      "description": "MRAC 110th Anniversary — W9RH/110, Milwaukee, WI, Milwaukee Radio Amateurs' Club. On air Sat, Jan 9, 2027, 1600Z-2200Z. The club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area.",
+      "description": "MRAC 110th Anniversary \u2014 W9RH/110, Milwaukee, WI, Milwaukee Radio Amateurs' Club. On air Sat, Jan 9, 2027, 1600Z-2200Z. The club is celebrating 110 years of service to amateur radio operators in the Greater Milwaukee area.",
       "end": "2027-01-09T22:00:00Z",
       "frequencies": [
         "7.250",
@@ -342,7 +329,7 @@
         "20m"
       ],
       "callsign": "WE7GV",
-      "description": "336th Anniversary of Tumacacori Mission — WE7GV, Sahuarita, AZ, Green Valley Amateur Radio Club. On air Sun, Jan 10, 2027, 1700Z-2100Z.",
+      "description": "336th Anniversary of Tumacacori Mission \u2014 WE7GV, Sahuarita, AZ, Green Valley Amateur Radio Club. On air Sun, Jan 10, 2027, 1700Z-2100Z.",
       "end": "2027-01-10T21:00:00Z",
       "frequencies": [
         "14.242",
@@ -378,7 +365,7 @@
         "15m"
       ],
       "callsign": "AG6AU",
-      "description": "Discovery of Gold in California 179th Anniversary Special Event Station — AG6AU, Placerville, CA, CERA (El Dorado County ARC). On air Sat, Jan 23 to Mon, Jan 25, 2027, 1700Z-0000Z, commemorating the 1848 discovery of gold in California. The ARRL listing gives frequencies 7.248, 14.248 and 21.248 MHz; no mode is published, and those frequencies are in the SSB phone segments.",
+      "description": "Discovery of Gold in California 179th Anniversary Special Event Station \u2014 AG6AU, Placerville, CA, CERA (El Dorado County ARC). On air Sat, Jan 23 to Mon, Jan 25, 2027, 1700Z-0000Z, commemorating the 1848 discovery of gold in California. The ARRL listing gives frequencies 7.248, 14.248 and 21.248 MHz; no mode is published, and those frequencies are in the SSB phone segments.",
       "end": "2027-01-25T00:00:00Z",
       "frequencies": [
         "7.248",
